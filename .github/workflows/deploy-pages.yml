@@ -1,0 +1,49 @@
+name: Deploy Static Landing & PWA to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  audit-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Pre-deploy static & privacy audit
+        run: |
+          test -f index.html
+          test -f app.html
+          test -f manifest.webmanifest
+          test -f sw.js
+          test -f og-image.jpg
+          test -f assets/icon-180.png
+          test -f assets/icon-192.png
+          test -f assets/icon-512.png
+          ! grep -rnE "localStorage|sessionStorage|document\.cookie|\beval\(" index.html app.html sw.js
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
