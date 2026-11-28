@@ -6,7 +6,7 @@ Portal estático de alto impacto visual y **Aplicación Web Progresiva (PWA)** i
 - `index.html`: Landing Page de escritorio y móvil con **Aurora Boreal 3D en WebGL**, firma digital metálica **JR 3D**, tarjetas Liquid Glass, tableros split-flap y contacto directo a WhatsApp.
 - `app.html`: Aplicación Web Móvil dedicada para **Android** y **iPhone (Safari)** con navegación inferior de 5 pestañas, hojas inferiores nativas (*bottom sheets*), compositor de propuesta por WhatsApp en vivo y guía de instalación.
 - `manifest.webmanifest` & `sw.js`: Soporte completo PWA instalable con caché estática offline y cero almacenamiento de datos personales.
-- `assets/`: Íconos oficiales con monograma dorado **JR** (`icon-180.png` RGB sólido para iOS, `icon-192.png` y `icon-512.png` para Android).
+- `assets/`: Emblema oficial **R∞** (`logo-r-inf.webp`) e íconos PWA (`icon-180.png` RGB sólido para iOS, `icon-192.png` y `icon-512.png` para Android).
 - `og-image.jpg`: Tarjeta social Open Graph (1200×630) para compartir en WhatsApp, LinkedIn y redes sociales.
 
 ## Privacidad y seguridad
