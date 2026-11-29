@@ -1,5 +1,5 @@
 /* Service Worker — Robert Jiménez PWA (estático offline-first, cero almacenamiento de datos personales) */
-const CACHE_NAME = 'rj-aurora-pwa-v6';
+const CACHE_NAME = 'rj-aurora-pwa-v7';
 const STATIC_ASSETS = [
   './',
   './index.html',
