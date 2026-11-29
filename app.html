@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Robert Jiménez">
 <title>Robert Jiménez · App Móvil | Soluciones Digitales</title>
-<meta name="description" content="App móvil oficial de Robert Jiménez: marca, web de alta conversión, e-commerce, CRM, automatización y análisis Forex. Solicita tu propuesta por WhatsApp.">
+<meta name="description" content="App móvil oficial de Robert Jiménez: tab bar, filtros en bottom sheet, FAB para crear propuestas y snackbar para deshacer. WhatsApp directo +51 989 171 838.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
 <link rel="icon" href="assets/icon-192.png" type="image/png">
@@ -19,23 +19,24 @@
 :root {
   --bg: #040a0c;
   --bg-deep: #030709;
-  --surface: rgba(8, 22, 27, 0.56);
-  --surface-strong: rgba(6, 17, 22, 0.78);
+  --surface: rgba(8, 22, 27, 0.58);
+  --surface-strong: rgba(6, 17, 22, 0.84);
   --ink: #f4ede0;
   --ink-soft: rgba(244, 237, 224, 0.80);
   --ink-dim: rgba(244, 237, 224, 0.54);
+  --phthalo: #0B5A46;
+  --phthalo-hi: #1E9E7E;
   --gold: #e6c06a;
   --gold-hi: #fae8b6;
-  --gold-lo: #9c7430;
   --aurora: #4be8b0;
-  --aurora-soft: rgba(75, 232, 176, 0.14);
+  --danger: #f87171;
   --line: rgba(255, 255, 255, 0.14);
   --line-gold: rgba(250, 232, 182, 0.36);
-  --glass-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 34%, rgba(75, 232, 176, 0.04) 68%, rgba(4, 12, 16, 0.52) 100%);
+  --glass-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 34%, rgba(30, 158, 126, 0.05) 68%, rgba(4, 12, 16, 0.54) 100%);
   --glass-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
     inset 0 -1px 0 rgba(230, 192, 106, 0.14),
-    0 14px 36px rgba(0, 0, 0, 0.42);
+    0 14px 36px rgba(0, 0, 0, 0.44);
   --neu-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
     inset 0 -2px 6px rgba(0, 0, 0, 0.45),
@@ -47,32 +48,17 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --radius-card: 22px;
-  --radius-sm: 14px;
 }
 
 *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-display);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-body {
-  margin: 0;
-  min-height: 100dvh;
-  background: var(--bg);
-  color: var(--ink);
-  font-size: 15px;
-  line-height: 1.52;
-  overflow-x: clip;
-}
+html { background: var(--bg); color: var(--ink); font-family: var(--font-display); -webkit-font-smoothing: antialiased; }
+body { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.52; overflow-x: clip; }
 img { max-width: 100%; height: auto; display: block; }
 button, input, textarea, select { font: inherit; color: inherit; }
 a { color: inherit; text-decoration: none; }
 [hidden] { display: none !important; }
 
-/* ANIMATED AURORA BOREALIS AMBIENT BACKDROP */
+/* AURORA BOREALIS AMBIENT BACKDROP */
 .aurora-bg {
   position: fixed;
   inset: 0;
@@ -80,9 +66,8 @@ a { color: inherit; text-decoration: none; }
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 90% 55% at 50% -5%, rgba(16, 68, 66, 0.72) 0%, transparent 65%),
-    linear-gradient(180deg, #06151b 0%, #040a0c 52%, #020608 100%);
-  transition: opacity .4s ease;
+    radial-gradient(ellipse 90% 55% at 50% -5%, rgba(11, 90, 70, 0.72) 0%, transparent 65%),
+    linear-gradient(180deg, #061714 0%, #040a0c 52%, #020608 100%);
 }
 .aurora-ribbon {
   position: absolute;
@@ -92,46 +77,30 @@ a { color: inherit; text-decoration: none; }
   top: -12%;
   filter: blur(44px);
   opacity: 0.72;
-  transform-origin: center;
   animation: auroraDrift 14s ease-in-out infinite alternate;
   background:
-    radial-gradient(ellipse 46% 52% at 28% 36%, rgba(75, 232, 176, 0.44), transparent 70%),
-    radial-gradient(ellipse 42% 46% at 72% 28%, rgba(44, 185, 168, 0.36), transparent 68%),
+    radial-gradient(ellipse 46% 52% at 28% 36%, rgba(30, 158, 126, 0.44), transparent 70%),
+    radial-gradient(ellipse 42% 46% at 72% 28%, rgba(75, 232, 176, 0.30), transparent 68%),
     radial-gradient(ellipse 34% 40% at 52% 62%, rgba(230, 192, 106, 0.22), transparent 72%);
 }
 .aurora-ribbon.r2 {
   top: 6%;
-  opacity: 0.48;
+  opacity: 0.46;
   animation-duration: 19s;
   animation-direction: alternate-reverse;
   background:
-    radial-gradient(ellipse 50% 42% at 64% 40%, rgba(75, 232, 176, 0.34), transparent 68%),
+    radial-gradient(ellipse 50% 42% at 64% 40%, rgba(30, 158, 126, 0.34), transparent 68%),
     radial-gradient(ellipse 38% 44% at 24% 58%, rgba(230, 192, 106, 0.18), transparent 70%);
 }
 body.aurora-subtle .aurora-ribbon { opacity: 0.34; }
 body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
-
-.starfield {
-  position: absolute;
-  inset: 0;
-  opacity: 0.55;
-  background-image:
-    radial-gradient(1.3px 1.3px at 14% 12%, rgba(255,255,255,.85), transparent),
-    radial-gradient(1px 1px at 32% 8%, rgba(250,232,182,.75), transparent),
-    radial-gradient(1.4px 1.4px at 56% 18%, rgba(255,255,255,.8), transparent),
-    radial-gradient(1px 1px at 78% 11%, rgba(75,232,176,.8), transparent),
-    radial-gradient(1.2px 1.2px at 88% 24%, rgba(255,255,255,.75), transparent),
-    radial-gradient(1px 1px at 22% 29%, rgba(255,255,255,.65), transparent),
-    radial-gradient(1.2px 1.2px at 44% 6%, rgba(255,255,255,.7), transparent),
-    radial-gradient(1px 1px at 68% 26%, rgba(250,232,182,.7), transparent);
-}
 @keyframes auroraDrift {
   0% { transform: translate3d(-4%, -2%, 0) scale(1) rotate(-2deg); }
   50% { transform: translate3d(4%, 3%, 0) scale(1.06) rotate(2deg); }
   100% { transform: translate3d(-2%, 5%, 0) scale(1.02) rotate(-1deg); }
 }
 
-/* APP SHELL: Edge-to-edge on mobile, refined obsidian phone frame on desktop */
+/* APP SHELL: Edge-to-edge mobile / 430px obsidian phone frame on desktop */
 .app-shell {
   position: relative;
   z-index: 1;
@@ -145,7 +114,7 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 20px 16px 28px;
+    padding: 18px 16px 26px;
   }
   .desktop-banner {
     position: relative;
@@ -160,28 +129,24 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
     padding: 9px 14px;
     border-radius: 999px;
     border: 1px solid var(--line);
-    background: rgba(6, 17, 22, 0.72);
+    background: rgba(6, 17, 22, 0.76);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     font-size: 12.5px;
     color: var(--ink-soft);
   }
-  .desktop-banner a {
-    color: var(--gold-hi);
-    font-weight: 600;
-    white-space: nowrap;
-  }
+  .desktop-banner a { color: var(--gold-hi); font-weight: 600; white-space: nowrap; }
   .app-shell {
     width: 430px;
     max-width: 100%;
-    min-height: min(860px, calc(100dvh - 88px));
-    max-height: calc(100dvh - 88px);
+    height: min(860px, calc(100dvh - 84px));
+    min-height: 640px;
     border-radius: 38px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(4, 11, 14, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    background: rgba(4, 11, 14, 0.88);
     box-shadow:
       0 32px 90px rgba(0, 0, 0, 0.72),
-      0 0 0 1px rgba(75, 232, 176, 0.10),
+      0 0 0 1px rgba(75, 232, 176, 0.12),
       inset 0 1px 0 rgba(255, 255, 255, 0.24);
     overflow: hidden;
   }
@@ -206,17 +171,12 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
   justify-content: space-between;
   gap: 10px;
   padding: calc(12px + var(--safe-top)) 16px 12px;
-  background: rgba(4, 11, 14, 0.76);
+  background: rgba(4, 11, 14, 0.80);
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.10);
 }
-.brand-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
+.brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .brand-emblem {
   width: 38px;
   height: 38px;
@@ -225,49 +185,19 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
   place-items: center;
   flex-shrink: 0;
   border: 1px solid var(--line-gold);
-  background:
-    radial-gradient(circle at 50% 25%, rgba(75, 232, 176, 0.22), transparent 68%),
-    rgba(6, 17, 22, 0.9);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 14px rgba(0, 0, 0, 0.4);
+  background: radial-gradient(circle at 50% 25%, rgba(30, 158, 126, 0.26), transparent 70%), rgba(5, 16, 14, 0.94);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 14px rgba(0, 0, 0, 0.42);
 }
 .brand-emblem img { width: 30px; height: auto; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55)); }
 .brand-text { min-width: 0; }
-.brand-name {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.15;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.brand-sub {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  color: var(--aurora);
-  font-family: var(--font-mono);
-  letter-spacing: 0.04em;
-}
-.live-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--aurora);
-  box-shadow: 0 0 8px var(--aurora);
-  flex-shrink: 0;
-}
-.hdr-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
+.brand-name { font-size: 15px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--aurora); font-family: var(--font-mono); }
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--aurora); box-shadow: 0 0 8px var(--aurora); flex-shrink: 0; }
+.hdr-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .hdr-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   padding: 7px 11px;
   border-radius: 999px;
   border: 1px solid rgba(250, 232, 182, 0.34);
@@ -276,9 +206,7 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: transform .16s ease, background .16s ease;
 }
-.hdr-btn:active { transform: scale(0.95); }
 .hdr-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
 .hdr-link {
   width: 34px;
@@ -292,25 +220,19 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
 }
 .hdr-link svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.9; }
 
-/* MAIN CONTENT VIEWS */
+/* MAIN SCROLL AREA */
 .app-main {
   position: relative;
   z-index: 1;
   isolation: isolate;
   flex: 1;
-  padding: 16px 16px calc(98px + var(--safe-bottom));
+  padding: 16px 16px calc(156px + var(--safe-bottom));
 }
 .view { display: none; }
-.view.active {
-  display: block;
-  animation: viewIn .24s var(--ease) both;
-}
-@keyframes viewIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+.view.active { display: block; animation: viewIn .22s var(--ease) both; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-/* LIQUID GLASS CARD SYSTEM */
+/* GLASS CARDS */
 .glass-card {
   position: relative;
   border-radius: var(--radius-card);
@@ -333,25 +255,9 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
 }
 .glass-card > * { position: relative; z-index: 1; }
 
-/* HERO CARD */
-.hero-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 12px;
-  flex-wrap: wrap;
-}
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold-hi);
-}
+/* HERO */
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.eyebrow { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-hi); }
 .aurora-pill {
   display: inline-flex;
   align-items: center;
@@ -366,29 +272,10 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
   font-weight: 600;
   cursor: pointer;
 }
-.aurora-pill:active { transform: scale(0.95); }
+.hero-title { margin: 0 0 8px; font-size: 27px; line-height: 1.08; font-weight: 700; letter-spacing: -0.025em; }
+.hero-title em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--gold-hi); }
+.hero-lead { margin: 0 0 14px; font-size: 13.8px; color: var(--ink-soft); }
 
-.hero-title {
-  margin: 0 0 8px;
-  font-size: 27px;
-  line-height: 1.08;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-}
-.hero-title em {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--gold-hi);
-}
-.hero-lead {
-  margin: 0 0 14px;
-  font-size: 13.8px;
-  color: var(--ink-soft);
-  line-height: 1.5;
-}
-
-/* INTERACTIVE PILLAR SWITCHER */
 .pillar-bar {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -408,36 +295,18 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.03em;
   cursor: pointer;
-  transition: background .18s ease, color .18s ease;
 }
 .pillar-btn.on {
   background: linear-gradient(135deg, #fff3cf 0%, #e6c06a 100%);
   color: #061013;
   box-shadow: 0 4px 14px rgba(230, 192, 106, 0.32);
 }
-.pillar-box {
-  padding: 12px 13px;
-  border-radius: 14px;
-  background: rgba(4, 13, 17, 0.56);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-}
-.pillar-box h3 {
-  margin: 0 0 4px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.09em;
-  color: var(--aurora);
-}
-.pillar-box p {
-  margin: 0;
-  font-size: 13px;
-  color: var(--ink-soft);
-  line-height: 1.45;
-}
+.pillar-box { padding: 12px 13px; border-radius: 14px; background: rgba(4, 13, 17, 0.56); border: 1px solid rgba(255, 255, 255, 0.09); }
+.pillar-box h3 { margin: 0 0 4px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.09em; color: var(--aurora); }
+.pillar-box p { margin: 0; font-size: 13px; color: var(--ink-soft); }
 
-/* 2x2 QUICK ACTION TILES */
+/* QUICK ACTIONS */
 .sec-label {
   display: flex;
   align-items: center;
@@ -449,12 +318,7 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
   text-transform: uppercase;
   color: var(--ink-dim);
 }
-.quick-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 11px;
-  margin-bottom: 14px;
-}
+.quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; margin-bottom: 14px; }
 .quick-tile {
   display: flex;
   flex-direction: column;
@@ -467,7 +331,6 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
   box-shadow: var(--neu-shadow);
   text-align: left;
   cursor: pointer;
-  transition: transform .16s ease, border-color .18s ease;
 }
 .quick-tile:active { transform: scale(0.97); }
 .quick-tile.gold { border-color: rgba(250, 232, 182, 0.34); }
@@ -482,70 +345,19 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
   background: rgba(255, 255, 255, 0.06);
   color: var(--gold-hi);
 }
-.quick-tile.emerald .quick-ico {
-  background: rgba(75, 232, 176, 0.14);
-  border-color: rgba(75, 232, 176, 0.34);
-  color: var(--aurora);
-}
-.quick-tile.gold .quick-ico {
-  background: rgba(230, 192, 106, 0.18);
-  border-color: rgba(250, 232, 182, 0.38);
-  color: var(--gold-hi);
-}
+.quick-tile.emerald .quick-ico { background: rgba(30, 158, 126, 0.18); border-color: rgba(75, 232, 176, 0.34); color: var(--aurora); }
+.quick-tile.gold .quick-ico { background: rgba(230, 192, 106, 0.18); border-color: rgba(250, 232, 182, 0.38); color: var(--gold-hi); }
 .quick-ico svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.quick-copy strong {
-  display: block;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.2;
-}
-.quick-copy small {
-  display: block;
-  margin-top: 3px;
-  font-size: 11.8px;
-  color: var(--ink-dim);
-  line-height: 1.3;
-}
+.quick-copy strong { display: block; font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+.quick-copy small { display: block; margin-top: 3px; font-size: 11.8px; color: var(--ink-dim); }
 
-/* METRICS STRIP */
-.metrics-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  padding: 14px 12px;
-}
-.metric-cell {
-  text-align: center;
-  padding: 4px;
-}
-.metric-cell + .metric-cell {
-  border-left: 1px solid rgba(255, 255, 255, 0.10);
-}
-.metric-val {
-  display: block;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--gold-hi);
-}
-.metric-lbl {
-  display: block;
-  margin-top: 2px;
-  font-size: 10.5px;
-  color: var(--ink-dim);
-  line-height: 1.25;
-}
+.metrics-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px 12px; }
+.metric-cell { text-align: center; padding: 4px; }
+.metric-cell + .metric-cell { border-left: 1px solid rgba(255, 255, 255, 0.10); }
+.metric-val { display: block; font-size: 19px; font-weight: 800; color: var(--gold-hi); }
+.metric-lbl { display: block; margin-top: 2px; font-size: 10.5px; color: var(--ink-dim); }
 
-/* SMART INSTALL CARD */
-.install-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 15px;
-  border-color: rgba(75, 232, 176, 0.30);
-}
+.install-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 15px; border-color: rgba(75, 232, 176, 0.30); }
 .install-banner h4 { margin: 0 0 2px; font-size: 13.8px; font-weight: 700; }
 .install-banner p { margin: 0; font-size: 12px; color: var(--ink-soft); }
 
@@ -565,16 +377,14 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
   font-weight: 700;
   cursor: pointer;
   box-shadow: 0 10px 26px rgba(230, 192, 106, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  transition: transform .16s ease;
 }
 .btn-primary:active { transform: scale(0.98); }
 .btn-primary svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2.2; }
-
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   padding: 10px 14px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -583,327 +393,231 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: transform .16s ease, border-color .16s ease;
 }
-.btn-secondary:active { transform: scale(0.97); }
 .btn-secondary svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; }
-.btn-compact { width: auto; padding: 9px 14px; font-size: 12.5px; white-space: nowrap; }
-
-/* SECTION HEADER INSIDE VIEWS */
-.view-head { margin-bottom: 14px; padding: 0 2px; }
-.view-kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--aurora);
-  margin-bottom: 4px;
-}
-.view-title {
-  margin: 0 0 6px;
-  font-size: 24px;
-  line-height: 1.12;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.view-title em {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--gold-hi);
-}
-.view-sub { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
-
-/* SERVICE CARDS */
-.srv-card {
-  cursor: pointer;
-  transition: transform .16s ease, border-color .2s ease;
-}
-.srv-card:active { transform: scale(0.985); }
-.srv-top {
-  display: flex;
+.btn-danger {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-.srv-idx {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  color: var(--gold-hi);
-}
-.srv-ico {
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(75, 232, 176, 0.08);
-  color: var(--aurora);
-}
-.srv-ico svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.srv-card h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.24; font-weight: 700; }
-.srv-card p { margin: 0 0 12px; font-size: 13.4px; color: var(--ink-soft); }
-.srv-bullets {
-  list-style: none;
-  margin: 0 0 12px;
-  padding: 0;
-  display: grid;
+  justify-content: center;
   gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 113, 113, 0.34);
+  background: rgba(248, 113, 113, 0.10);
+  color: #fca5a5;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
 }
-.srv-bullets li {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: 12.6px;
-  color: var(--ink-soft);
-}
-.srv-bullets li::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--gold);
-  margin-top: 6px;
+.btn-compact { width: auto; padding: 8px 13px; font-size: 12.3px; white-space: nowrap; }
+
+/* SECTION HEADS & FILTER BAR */
+.view-head { margin-bottom: 12px; padding: 0 2px; }
+.view-head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.view-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--aurora); margin-bottom: 4px; }
+.view-title { margin: 0 0 6px; font-size: 24px; line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; }
+.view-title em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--gold-hi); }
+.view-sub { margin: 0; font-size: 13.4px; color: var(--ink-soft); }
+
+.filter-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(75, 232, 176, 0.42);
+  background: rgba(11, 90, 70, 0.32);
+  color: var(--ink);
+  font-size: 12.8px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
   flex-shrink: 0;
 }
-.srv-foot {
+.filter-trigger svg { width: 15px; height: 15px; stroke: var(--aurora); fill: none; stroke-width: 2; }
+.filter-count {
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--gold);
+  color: #040a0c;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.active-filters {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.10);
-  font-size: 12.5px;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 232, 182, 0.38);
+  background: rgba(230, 192, 106, 0.14);
+  color: var(--gold-hi);
+  font-size: 11.8px;
   font-weight: 600;
+}
+.filter-clear-link {
+  background: none;
+  border: 0;
+  color: var(--aurora);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+/* SERVICE CARDS */
+.srv-card { cursor: pointer; }
+.srv-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.srv-idx { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--gold-hi); }
+.srv-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.srv-tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(30, 158, 126, 0.12);
+  border: 1px solid rgba(75, 232, 176, 0.24);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--aurora);
+}
+.srv-card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 700; }
+.srv-card p { margin: 0 0 11px; font-size: 13.4px; color: var(--ink-soft); }
+.srv-bullets { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.srv-bullets li { display: flex; align-items: flex-start; gap: 8px; font-size: 12.6px; color: var(--ink-soft); }
+.srv-bullets li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-top: 6px; flex-shrink: 0; }
+.srv-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.10); font-size: 12.5px; font-weight: 600; color: var(--gold-hi); }
+
+.pipeline { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 10px 0 12px; padding: 10px; border-radius: 13px; background: rgba(3, 10, 13, 0.62); border: 1px solid rgba(75, 232, 176, 0.22); }
+.pipe-node { padding: 5px 8px; border-radius: 8px; background: rgba(75, 232, 176, 0.12); border: 1px solid rgba(75, 232, 176, 0.32); font-family: var(--font-mono); font-size: 9.8px; font-weight: 700; color: var(--aurora); white-space: nowrap; }
+.pipe-wire { flex: 1; height: 2px; background: linear-gradient(90deg, rgba(75, 232, 176, 0.25), var(--gold-hi), rgba(75, 232, 176, 0.25)); }
+
+.empty-state {
+  text-align: center;
+  padding: 28px 18px;
+}
+.empty-state h3 { margin: 0 0 6px; font-size: 16.5px; }
+.empty-state p { margin: 0 0 14px; font-size: 13.2px; color: var(--ink-soft); }
+
+/* PROPOSALS LIST (CREATED VIA FAB) */
+.draft-card {
+  border-color: rgba(250, 232, 182, 0.26);
+}
+.draft-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.draft-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(230, 192, 106, 0.16);
+  border: 1px solid rgba(250, 232, 182, 0.36);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
   color: var(--gold-hi);
 }
-
-/* CRM PIPELINE VISUAL */
-.pipeline {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  margin: 10px 0 12px;
-  padding: 10px 10px;
-  border-radius: 13px;
+.draft-card h3 { margin: 0 0 4px; font-size: 16px; }
+.draft-meta { margin: 0 0 10px; font-size: 12.6px; color: var(--ink-soft); }
+.draft-msg {
+  padding: 10px 12px;
+  border-radius: 12px;
   background: rgba(3, 10, 13, 0.62);
-  border: 1px solid rgba(75, 232, 176, 0.22);
-}
-.pipe-node {
-  padding: 5px 8px;
-  border-radius: 8px;
-  background: rgba(75, 232, 176, 0.12);
-  border: 1px solid rgba(75, 232, 176, 0.32);
-  font-family: var(--font-mono);
-  font-size: 9.8px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--aurora);
-  white-space: nowrap;
-}
-.pipe-wire {
-  flex: 1;
-  height: 2px;
-  background: linear-gradient(90deg, rgba(75, 232, 176, 0.25), var(--gold-hi), rgba(75, 232, 176, 0.25));
-  border-radius: 2px;
-}
-
-/* PROPOSAL COMPOSER FORM */
-.field-group { margin-bottom: 14px; }
-.field-label {
-  display: block;
-  margin-bottom: 7px;
-  font-size: 12.5px;
-  font-weight: 600;
+  border: 1px solid rgba(75, 232, 176, 0.20);
+  font-size: 12.6px;
   color: var(--ink-soft);
+  white-space: pre-line;
+  margin-bottom: 12px;
 }
-.field-label span { color: var(--ink-dim); font-weight: 400; }
-.field-input, .field-textarea {
-  width: 100%;
-  padding: 12px 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(3, 10, 13, 0.68);
-  color: var(--ink);
-  font-size: 14.5px;
-  outline: none;
-  transition: border-color .18s ease, box-shadow .18s ease;
-}
-.field-input:focus, .field-textarea:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(230, 192, 106, 0.16);
-}
-.field-textarea { min-height: 82px; resize: vertical; }
-.chip-wrap {
+.draft-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
+
+/* FORM CONTROLS (INSIDE CREATE SHEET) */
+.field-group { margin-bottom: 13px; }
+.field-label { display: block; margin-bottom: 6px; font-size: 12.4px; font-weight: 600; color: var(--ink-soft); }
+.field-label span { color: var(--ink-dim); font-weight: 400; }
+.field-input, .field-textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(3, 10, 13, 0.72);
+  color: var(--ink);
+  font-size: 14.5px;
+  outline: none;
+}
+.field-input:focus, .field-textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(230, 192, 106, 0.16); }
+.field-textarea { min-height: 76px; resize: vertical; }
+.chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
 .choice-chip {
-  padding: 8px 12px;
+  padding: 7px 12px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.15);
   background: rgba(255, 255, 255, 0.04);
   color: var(--ink-soft);
-  font-size: 12.5px;
+  font-size: 12.4px;
   font-weight: 500;
   cursor: pointer;
 }
 .choice-chip.selected {
-  border-color: rgba(250, 232, 182, 0.68);
+  border-color: rgba(250, 232, 182, 0.70);
   background: rgba(230, 192, 106, 0.22);
   color: var(--gold-hi);
   font-weight: 600;
 }
-.preview-box {
-  padding: 12px 14px;
-  border-radius: 16px;
-  background: rgba(75, 232, 176, 0.07);
-  border: 1px solid rgba(75, 232, 176, 0.24);
-  margin-bottom: 14px;
-}
-.preview-hdr {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--aurora);
-  margin-bottom: 6px;
-}
-.preview-text {
-  margin: 0;
-  font-size: 13px;
-  color: var(--ink);
-  white-space: pre-line;
-  line-height: 1.45;
-}
-.form-actions {
-  display: grid;
-  gap: 9px;
-}
-.privacy-hint {
-  margin: 10px 0 0;
-  font-size: 11.8px;
-  color: var(--ink-dim);
-  text-align: center;
-}
-.privacy-hint button {
-  background: none;
-  border: 0;
-  padding: 0;
-  color: var(--gold-hi);
-  text-decoration: underline;
-  cursor: pointer;
-}
 
-/* PROCESS TIMELINE & FAQ */
+/* PROCESS & FAQ */
 .step-list { display: grid; gap: 12px; margin-bottom: 18px; }
-.step-card {
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 12px;
-  align-items: start;
-  margin-bottom: 0;
-}
-.step-num {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-mono);
-  font-size: 15px;
-  font-weight: 800;
-  color: #061013;
-  background: linear-gradient(135deg, #fff3cf 0%, #e6c06a 100%);
-  box-shadow: 0 6px 16px rgba(230, 192, 106, 0.26);
-}
+.step-card { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; margin-bottom: 0; }
+.step-num { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-family: var(--font-mono); font-size: 15px; font-weight: 800; color: #061013; background: linear-gradient(135deg, #fff3cf 0%, #e6c06a 100%); }
 .step-card h3 { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
 .step-card p { margin: 0; font-size: 13.3px; color: var(--ink-soft); }
 
 .faq-card { padding: 6px 16px; }
 .faq-item { border-bottom: 1px solid rgba(255, 255, 255, 0.10); }
 .faq-item:last-child { border-bottom: 0; }
-.faq-item summary {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 0;
-  font-size: 14.2px;
-  font-weight: 600;
-  color: var(--ink);
-  cursor: pointer;
-}
+.faq-item summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; font-size: 14.2px; font-weight: 600; cursor: pointer; }
 .faq-item summary::-webkit-details-marker { display: none; }
-.faq-plus {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 1px solid rgba(250, 232, 182, 0.34);
-  display: grid;
-  place-items: center;
-  font-size: 14px;
-  color: var(--gold-hi);
-  flex-shrink: 0;
-  transition: transform .2s ease;
-}
+.faq-plus { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(250, 232, 182, 0.34); display: grid; place-items: center; font-size: 14px; color: var(--gold-hi); flex-shrink: 0; }
 .faq-item[open] .faq-plus { transform: rotate(45deg); }
-.faq-item p {
-  margin: 0 0 14px;
-  font-size: 13.3px;
-  color: var(--ink-soft);
-  line-height: 1.5;
-}
+.faq-item p { margin: 0 0 14px; font-size: 13.3px; color: var(--ink-soft); }
 
 /* CONTACT VIEW */
-.profile-card {
-  text-align: center;
-  padding: 22px 18px;
-}
+.profile-card { text-align: center; padding: 22px 18px; }
 .profile-orb {
-  width: 74px;
-  height: 74px;
+  width: 78px;
+  height: 78px;
   margin: 0 auto 12px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   border: 1.5px solid var(--line-gold);
-  background:
-    radial-gradient(circle at 50% 25%, rgba(75, 232, 176, 0.25), transparent 65%),
-    rgba(6, 17, 22, 0.9);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 28px rgba(75, 232, 176, 0.18);
+  background: radial-gradient(circle at 50% 30%, rgba(16, 130, 96, 0.34), rgba(4, 18, 14, 0.94) 72%);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 28px rgba(75, 232, 176, 0.18);
 }
-.profile-orb img { width: 56px; height: auto; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6)); }
+.profile-orb img { width: 58px; height: auto; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6)); }
 .profile-card h2 { margin: 0 0 4px; font-size: 20px; font-weight: 700; }
 .profile-card p { margin: 0 0 12px; font-size: 13.2px; color: var(--ink-soft); }
-.status-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(75, 232, 176, 0.10);
-  border: 1px solid rgba(75, 232, 176, 0.32);
-  color: var(--aurora);
-  font-family: var(--font-mono);
-  font-size: 11px;
-}
+.status-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; background: rgba(75, 232, 176, 0.10); border: 1px solid rgba(75, 232, 176, 0.32); color: var(--aurora); font-family: var(--font-mono); font-size: 11px; }
 
-.contact-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 13px 14px;
-}
+.contact-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 13px 14px; }
 .contact-meta { min-width: 0; }
 .contact-meta strong { display: block; font-size: 13.8px; font-weight: 700; }
 .contact-meta span { display: block; font-size: 12px; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -930,15 +644,12 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
 .util-item:last-child { border-bottom: 0; }
 .util-item span { display: flex; align-items: center; gap: 10px; }
 .util-item svg { width: 18px; height: 18px; stroke: var(--gold-hi); fill: none; stroke-width: 1.9; flex-shrink: 0; }
-.copy-footer {
-  text-align: center;
-  font-size: 11.8px;
-  color: var(--ink-dim);
-  padding: 6px 0 4px;
-}
+.copy-footer { text-align: center; font-size: 11.8px; color: var(--ink-dim); padding: 6px 0 4px; }
 
-/* BOTTOM TAB BAR (5 TABS + CENTER ELEVATED JR FAB) */
-.bottom-nav {
+/* =========================================================================
+   1. TAB BAR (Navegación inferior nativa de 5 pestañas limpias)
+   ========================================================================= */
+.tab-bar {
   position: fixed;
   left: 0;
   right: 0;
@@ -946,15 +657,15 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
   z-index: 500;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  align-items: end;
-  padding: 8px 6px calc(8px + var(--safe-bottom));
-  background: rgba(4, 11, 14, 0.88);
+  align-items: center;
+  padding: 8px 4px calc(8px + var(--safe-bottom));
+  background: rgba(4, 11, 14, 0.90);
   backdrop-filter: blur(24px) saturate(165%);
   -webkit-backdrop-filter: blur(24px) saturate(165%);
   border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 @media (min-width: 521px) {
-  .bottom-nav {
+  .tab-bar {
     position: sticky;
     left: auto;
     right: auto;
@@ -962,21 +673,20 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
   }
 }
 .tab-btn {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 5px 2px 2px;
+  padding: 5px 2px 3px;
   border: 0;
   background: transparent;
   color: var(--ink-dim);
   font-size: 10.5px;
   font-weight: 600;
   cursor: pointer;
-  transition: color .18s ease, transform .15s ease;
 }
-.tab-btn:active { transform: scale(0.93); }
 .tab-btn svg {
   width: 21px;
   height: 21px;
@@ -987,30 +697,162 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
   stroke-linejoin: round;
 }
 .tab-btn.active { color: var(--aurora); }
-
-.tab-center {
-  position: relative;
-  margin-top: -22px;
+.tab-btn.active::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 26px;
+  height: 2.5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--phthalo-hi), var(--gold-hi));
 }
-.fab-orb {
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  display: grid;
+.tab-badge {
+  position: absolute;
+  top: 0;
+  right: calc(50% - 19px);
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #040a0c;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  display: inline-grid;
   place-items: center;
-  background: radial-gradient(circle at 48% 35%, rgba(18, 124, 92, 0.48), #04120e 76%);
-  border: 1.8px solid var(--gold);
-  box-shadow: 0 10px 24px rgba(11, 90, 70, 0.45), 0 0 0 2px #040a0c, inset 0 1px 0 rgba(250, 232, 182, 0.45);
-  transition: transform .18s ease, box-shadow .18s ease;
 }
-.fab-orb img { width: 36px; height: auto; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65)); }
-.tab-center.active .fab-orb {
-  box-shadow: 0 12px 28px rgba(75, 232, 176, 0.36), 0 0 0 2px var(--aurora);
-  transform: translateY(-2px);
-}
-.tab-center span { color: var(--gold-hi); }
 
-/* NATIVE BOTTOM SHEETS */
+/* =========================================================================
+   2. FAB PARA CREAR (Floating Action Button — Verde Talo a Dorado)
+   ========================================================================= */
+.fab-create {
+  position: fixed;
+  right: 18px;
+  bottom: calc(78px + var(--safe-bottom));
+  z-index: 650;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 54px;
+  padding: 0 18px 0 15px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(250, 232, 182, 0.72);
+  background: linear-gradient(135deg, #0E6852 0%, #1E9E7E 42%, #DFB357 100%);
+  color: #04100d;
+  font-size: 13.8px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow:
+    0 14px 32px rgba(11, 90, 70, 0.56),
+    0 6px 18px rgba(230, 192, 106, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.58);
+  transition: transform .18s var(--ease), box-shadow .18s ease;
+}
+.fab-create:active { transform: scale(0.94); }
+.fab-create svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.6; stroke-linecap: round; }
+@media (min-width: 521px) {
+  .fab-create {
+    position: absolute;
+    right: 16px;
+    bottom: 76px;
+  }
+}
+
+/* =========================================================================
+   3. SNACKBAR PARA DESHACER (Con botón DESHACER y barra de progreso)
+   ========================================================================= */
+.snackbar {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: calc(142px + var(--safe-bottom));
+  z-index: 2400;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(250, 232, 182, 0.36);
+  background: rgba(6, 20, 18, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.68);
+  overflow: hidden;
+}
+.snackbar.open {
+  display: flex;
+  animation: snackIn .22s var(--ease) both;
+}
+@keyframes snackIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (min-width: 521px) {
+  .snackbar {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 140px;
+  }
+}
+.snack-msg {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.snack-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.snack-undo {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 232, 182, 0.55);
+  background: rgba(230, 192, 106, 0.16);
+  color: var(--gold-hi);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.snack-close {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--ink-dim);
+  font-size: 16px;
+  cursor: pointer;
+}
+.snack-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--phthalo-hi), var(--gold-hi));
+  transform-origin: left;
+}
+.snackbar.open .snack-bar {
+  animation: snackTimer 5.2s linear forwards;
+}
+@keyframes snackTimer {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+/* =========================================================================
+   4. BOTTOM SHEETS (Filtrar, Crear propuesta, Detalle, Instalar, Privacidad)
+   ========================================================================= */
 .sheet-backdrop {
   position: fixed;
   inset: 0;
@@ -1018,7 +860,7 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
   display: none;
   align-items: flex-end;
   justify-content: center;
-  background: rgba(2, 6, 8, 0.72);
+  background: rgba(2, 6, 8, 0.74);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -1026,43 +868,25 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
   display: flex;
   animation: fadeSheet .2s ease both;
 }
-@keyframes fadeSheet {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
+@keyframes fadeSheet { from { opacity: 0; } to { opacity: 1; } }
 .sheet {
   width: 100%;
   max-width: 440px;
-  max-height: 86dvh;
+  max-height: 88dvh;
   overflow-y: auto;
   border-radius: 26px 26px 0 0;
   border: 1px solid rgba(255, 255, 255, 0.20);
   border-bottom: 0;
   background:
-    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(75, 232, 176, 0.16), transparent 65%),
-    #061318;
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(18, 130, 98, 0.22), transparent 65%),
+    #061317;
   padding: 12px 20px calc(22px + var(--safe-bottom));
-  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.72);
   animation: slideSheet .24s var(--ease) both;
 }
-@keyframes slideSheet {
-  from { transform: translateY(30px); }
-  to { transform: translateY(0); }
-}
-.sheet-handle {
-  width: 42px;
-  height: 4px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.24);
-  margin: 0 auto 14px;
-}
-.sheet-hdr {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
+@keyframes slideSheet { from { transform: translateY(28px); } to { transform: translateY(0); } }
+.sheet-handle { width: 42px; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.26); margin: 0 auto 14px; }
+.sheet-hdr { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .sheet-hdr h3 { margin: 0; font-size: 19px; line-height: 1.2; font-weight: 700; }
 .sheet-close {
   width: 32px;
@@ -1076,72 +900,56 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
   cursor: pointer;
   flex-shrink: 0;
 }
-.sheet p { margin: 0 0 12px; font-size: 13.8px; color: var(--ink-soft); }
+.sheet p { margin: 0 0 12px; font-size: 13.6px; color: var(--ink-soft); }
 .sheet h4 {
-  margin: 14px 0 6px;
-  font-size: 13px;
+  margin: 14px 0 7px;
+  font-size: 11.8px;
   font-family: var(--font-mono);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--gold-hi);
 }
-.install-box {
-  padding: 13px 14px;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-  margin-bottom: 11px;
-}
-.install-box ol {
-  margin: 6px 0 0;
-  padding-left: 18px;
-  font-size: 13.2px;
-  color: var(--ink-soft);
+.sheet-footer {
   display: grid;
-  gap: 5px;
+  grid-template-columns: 0.9fr 1.4fr;
+  gap: 10px;
+  margin-top: 18px;
 }
+.install-box { padding: 13px 14px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.04); margin-bottom: 11px; }
+.install-box ol { margin: 6px 0 0; padding-left: 18px; font-size: 13.2px; color: var(--ink-soft); display: grid; gap: 5px; }
 
-/* TOAST */
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: calc(88px + var(--safe-bottom));
-  transform: translateX(-50%) translateY(14px);
-  z-index: 2500;
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(75, 232, 176, 0.42);
-  background: rgba(4, 15, 19, 0.94);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .22s ease, transform .22s ease;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+.preview-box {
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: rgba(30, 158, 126, 0.09);
+  border: 1px solid rgba(75, 232, 176, 0.24);
+  margin: 12px 0 14px;
 }
-.toast.on {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
+.preview-hdr {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aurora);
+  margin-bottom: 5px;
 }
+.preview-text { margin: 0; font-size: 12.6px; color: var(--ink); white-space: pre-line; }
 
 @media (prefers-reduced-motion: reduce) {
-  .aurora-ribbon { animation: none !important; }
-  .view.active, .sheet-backdrop.open, .sheet { animation: none !important; }
+  .aurora-ribbon, .view.active, .sheet-backdrop.open, .sheet, .snackbar.open, .snack-bar { animation: none !important; }
 }
 </style>
 </head>
 <body>
-
 <div class="aurora-bg" aria-hidden="true">
   <div class="aurora-ribbon"></div>
   <div class="aurora-ribbon r2"></div>
-  <div class="starfield"></div>
 </div>
 
 <div class="desktop-banner">
-  <span>Vista App Móvil (Android y iPhone)</span>
+  <span>App Móvil · Tab Bar · Bottom Sheet · FAB · Snackbar</span>
   <a href="index.html">Ver Portal 3D WebGL →</a>
 </div>
 
@@ -1179,7 +987,7 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
           </button>
         </div>
         <h1 class="hero-title">Soluciones digitales<br><em>que traen clientes.</em></h1>
-        <p class="hero-lead">Marca, web de alta conversión, e-commerce, CRM y automatización en un solo sistema integrado — a medida para escalar tu negocio sin fricción.</p>
+        <p class="hero-lead">Marca, web de alta conversión, e-commerce, CRM y automatización en un solo sistema integrado — construido a medida.</p>
 
         <div class="pillar-bar" role="tablist" aria-label="Pilares del sistema">
           <button type="button" class="pillar-btn on" role="tab" aria-selected="true" data-pillar="0">01 · Marca</button>
@@ -1208,23 +1016,23 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
           </div>
         </a>
 
-        <button type="button" class="quick-tile gold" data-go="propuesta">
+        <button type="button" class="quick-tile gold" id="quickCreateBtn">
           <div class="quick-ico">
-            <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </div>
           <div class="quick-copy">
-            <strong>Solicitar propuesta</strong>
+            <strong>Crear propuesta</strong>
             <small>Cotización a medida</small>
           </div>
         </button>
 
-        <button type="button" class="quick-tile" data-go="servicios">
+        <button type="button" class="quick-tile" id="quickFilterBtn">
           <div class="quick-ico">
-            <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
           </div>
           <div class="quick-copy">
-            <strong>Explorar servicios</strong>
-            <small>Web, Marca, CRM, Forex</small>
+            <strong>Filtrar servicios</strong>
+            <small>Por objetivo o plazo</small>
           </div>
         </button>
 
@@ -1263,149 +1071,42 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
       </div>
     </section>
 
-    <!-- TAB 2: SERVICIOS -->
+    <!-- TAB 2: SERVICIOS (CON BOTTOM SHEET PARA FILTRAR) -->
     <section class="view" id="view-servicios" role="tabpanel" aria-label="Servicios">
       <div class="view-head">
-        <div class="view-kicker">01 · Capacidades</div>
-        <h2 class="view-title">Todo lo que tu negocio necesita para <em>vender más.</em></h2>
-        <p class="view-sub">Toca cualquier servicio para ver entregables y cotizar al instante.</p>
+        <div class="view-head-row">
+          <div>
+            <div class="view-kicker">01 · Capacidades</div>
+            <h2 class="view-title">Servicios para <em>vender más.</em></h2>
+          </div>
+          <button type="button" class="filter-trigger" id="openFilterBtn" aria-label="Abrir filtros de servicios">
+            <svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            <span>Filtrar</span>
+            <span class="filter-count" id="filterCountBadge" hidden>0</span>
+          </button>
+        </div>
+        <p class="view-sub" id="servicesCountText">Mostrando 4 de 4 soluciones disponibles.</p>
       </div>
 
-      <article class="glass-card srv-card" data-service-id="web" tabindex="0" role="button">
-        <div class="srv-top">
-          <span class="srv-idx">01 // WEB &amp; E-COMMERCE</span>
-          <div class="srv-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="1"/><path d="M8 21h8M12 18v3"/></svg></div>
-        </div>
-        <h3>Webs y tiendas online diseñadas para convertir</h3>
-        <p>Sitios ultrarrápidos con arquitectura moderna, copy persuasivo y experiencia móvil sin fricción para transformar visitas en ventas reales.</p>
-        <ul class="srv-bullets">
-          <li>Landing pages de alta conversión y sitios corporativos</li>
-          <li>Tiendas online completas con carrito y pasarelas de pago</li>
-          <li>Optimización SEO técnico y velocidad de carga superior</li>
-        </ul>
-        <div class="srv-foot"><span>Ver alcance y cotizar</span><span>→</span></div>
-      </article>
-
-      <article class="glass-card srv-card" data-service-id="marca" tabindex="0" role="button">
-        <div class="srv-top">
-          <span class="srv-idx">02 // MARCA</span>
-          <div class="srv-ico"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
-        </div>
-        <h3>Identidad visual con autoridad</h3>
-        <p>Sistemas gráficos coherentes que elevan el valor percibido de tu oferta desde el primer impacto visual.</p>
-        <ul class="srv-bullets">
-          <li>Logotipo, paleta cromática y sistema tipográfico</li>
-          <li>Manual de marca y activos listos para web y redes</li>
-        </ul>
-        <div class="srv-foot"><span>Ver alcance y cotizar</span><span>→</span></div>
-      </article>
-
-      <article class="glass-card srv-card" data-service-id="crm" tabindex="0" role="button">
-        <div class="srv-top">
-          <span class="srv-idx">03 // CRM &amp; AUTOMATIZACIÓN</span>
-          <div class="srv-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
-        </div>
-        <h3>Flujos automáticos y control de leads</h3>
-        <p>Conecta tus formularios directamente con WhatsApp, correo y paneles de seguimiento para no perder ni un solo cliente potencial.</p>
-        <div class="pipeline" aria-hidden="true">
-          <span class="pipe-node">LEAD WEB</span>
-          <span class="pipe-wire"></span>
-          <span class="pipe-node">CRM</span>
-          <span class="pipe-wire"></span>
-          <span class="pipe-node">WHATSAPP</span>
-        </div>
-        <ul class="srv-bullets">
-          <li>Captura automática B2B y B2C con alertas inmediatas</li>
-          <li>Integraciones con Google Workspace, APIs y webhooks</li>
-        </ul>
-        <div class="srv-foot"><span>Ver alcance y cotizar</span><span>→</span></div>
-      </article>
-
-      <article class="glass-card srv-card" data-service-id="forex" tabindex="0" role="button">
-        <div class="srv-top">
-          <span class="srv-idx">04 // MERCADOS</span>
-          <div class="srv-ico"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
-        </div>
-        <h3>Análisis cuantitativo y estructura Forex</h3>
-        <p>Lectura institucional de liquidez, correlaciones intermercado y desarrollo de herramientas técnicas a medida.</p>
-        <ul class="srv-bullets">
-          <li>Mapeo de liquidez multi-temporalidad y estructura</li>
-          <li>Indicadores personalizados en Pine Script y métricas de riesgo</li>
-        </ul>
-        <div class="srv-foot"><span>Ver alcance y cotizar</span><span>→</span></div>
-      </article>
+      <div class="active-filters" id="activeFiltersBar" hidden></div>
+      <div id="servicesList"></div>
     </section>
 
-    <!-- TAB 3: PROPUESTA (CENTER ELEVATED JR FAB) -->
-    <section class="view" id="view-propuesta" role="tabpanel" aria-label="Solicitar propuesta">
+    <!-- TAB 3: PROPUESTAS (CREADAS CON EL FAB + SNACKBAR PARA DESHACER) -->
+    <section class="view" id="view-propuestas" role="tabpanel" aria-label="Mis propuestas">
       <div class="view-head">
-        <div class="view-kicker">04 · Siguiente paso</div>
-        <h2 class="view-title">Impulsa tu negocio <em>con un sistema a medida.</em></h2>
-        <p class="view-sub">Prepara tu solicitud en segundos y envíala directo a mi WhatsApp.</p>
+        <div class="view-kicker">02 · Solicitudes en sesión</div>
+        <h2 class="view-title">Tus propuestas <em>listas para WhatsApp.</em></h2>
+        <p class="view-sub">Toca el botón flotante <strong>+ Crear</strong> para preparar una propuesta, enviarla o eliminarla con opción de <strong>Deshacer</strong>.</p>
       </div>
 
-      <form class="glass-card" id="appLeadForm" novalidate>
-        <div style="position:absolute;left:-9999px" aria-hidden="true">
-          <label>No llenar<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="inpNombre">Tu nombre</label>
-          <input class="field-input" id="inpNombre" name="nombre" type="text" placeholder="Ej. Carlos Mendoza" autocomplete="name" required>
-        </div>
-
-        <div class="field-group">
-          <span class="field-label">¿Qué solución necesitas?</span>
-          <div class="chip-wrap" id="serviceChips" role="radiogroup" aria-label="Solución deseada">
-            <button type="button" class="choice-chip selected" data-val="Landing Page / Sitio Web">Landing Page / Sitio Web</button>
-            <button type="button" class="choice-chip" data-val="Tienda Online (E-commerce)">Tienda Online (E-commerce)</button>
-            <button type="button" class="choice-chip" data-val="CRM y Automatización de Leads">CRM y Automatización</button>
-            <button type="button" class="choice-chip" data-val="Identidad de Marca">Identidad de Marca</button>
-            <button type="button" class="choice-chip" data-val="Análisis Forex / Pine Script">Análisis Forex / Pine Script</button>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <span class="field-label">Plazo ideal <span>(Opcional)</span></span>
-          <div class="chip-wrap" id="plazoChips">
-            <button type="button" class="choice-chip" data-plazo="Lo antes posible">Lo antes posible</button>
-            <button type="button" class="choice-chip" data-plazo="En 2 a 4 semanas">En 2–4 semanas</button>
-            <button type="button" class="choice-chip" data-plazo="Solo cotizando">Solo cotizando</button>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="inpDetalle">Detalles del proyecto <span>(Opcional)</span></label>
-          <textarea class="field-textarea" id="inpDetalle" name="detalle" placeholder="Cuéntame brevemente tu objetivo o lo que deseas automatizar..."></textarea>
-        </div>
-
-        <div class="preview-box">
-          <div class="preview-hdr">
-            <span>Vista previa WhatsApp</span>
-            <span>+51 989 171 838</span>
-          </div>
-          <p class="preview-text" id="waPreview"></p>
-        </div>
-
-        <div class="form-actions">
-          <button type="submit" class="btn-primary">
-            <span>Enviar por WhatsApp</span>
-            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </button>
-          <button type="button" class="btn-secondary" id="copyMsgBtn">
-            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span>Copiar mensaje</span>
-          </button>
-        </div>
-
-        <p class="privacy-hint">No almacenamos tus datos en bases externas. Ver <button type="button" data-open-sheet="privacySheet">aviso de privacidad</button>.</p>
-      </form>
+      <div id="proposalsList"></div>
     </section>
 
     <!-- TAB 4: PROCESO & FAQ -->
     <section class="view" id="view-proceso" role="tabpanel" aria-label="Proceso y preguntas frecuentes">
       <div class="view-head">
-        <div class="view-kicker">02 · Metodología</div>
+        <div class="view-kicker">03 · Metodología</div>
         <h2 class="view-title">Tres pasos claros, <em>sin rodeos ni demoras.</em></h2>
         <p class="view-sub">De la idea a un sistema digital operativo en tiempo récord.</p>
       </div>
@@ -1435,7 +1136,7 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
       </div>
 
       <div class="sec-label">
-        <span>03 · Dudas frecuentes</span>
+        <span>Dudas frecuentes</span>
         <span>Claridad total</span>
       </div>
 
@@ -1459,14 +1160,9 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
             <span>¿Cómo funciona la cotización?</span>
             <span class="faq-plus" aria-hidden="true">+</span>
           </summary>
-          <p>Completas el breve formulario en la pestaña Propuesta, se abre WhatsApp con tu solicitud estructurada y en menos de 24 horas recibes una propuesta clara con alcance, tiempos e inversión.</p>
+          <p>Creas tu propuesta con el botón <strong>+ Crear</strong>, se abre WhatsApp con tu solicitud estructurada y en menos de 24 horas recibes alcance, tiempos e inversión exacta.</p>
         </details>
       </div>
-
-      <button type="button" class="btn-primary" data-go="propuesta">
-        <span>Solicitar mi propuesta ahora</span>
-        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </button>
     </section>
 
     <!-- TAB 5: CONTACTO -->
@@ -1530,8 +1226,24 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
     </section>
   </main>
 
-  <!-- 5-TAB NATIVE BOTTOM NAVIGATION -->
-  <nav class="bottom-nav" role="tablist" aria-label="Navegación de la aplicación">
+  <!-- FLOATING ACTION BUTTON (FAB) PARA CREAR -->
+  <button type="button" class="fab-create" id="fabCreate" aria-label="Crear nueva propuesta">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    <span>Crear</span>
+  </button>
+
+  <!-- SNACKBAR PARA DESHACER -->
+  <div class="snackbar" id="snackbar" role="status" aria-live="polite">
+    <span class="snack-msg" id="snackMsg"></span>
+    <div class="snack-actions">
+      <button type="button" class="snack-undo" id="snackUndoBtn" hidden>Deshacer</button>
+      <button type="button" class="snack-close" id="snackCloseBtn" aria-label="Cerrar aviso">×</button>
+    </div>
+    <div class="snack-bar" id="snackBar"></div>
+  </div>
+
+  <!-- TAB BAR INFERIOR -->
+  <nav class="tab-bar" role="tablist" aria-label="Navegación principal">
     <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="inicio">
       <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
       <span>Inicio</span>
@@ -1540,11 +1252,10 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
       <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
       <span>Servicios</span>
     </button>
-    <button type="button" class="tab-btn tab-center" role="tab" aria-selected="false" data-tab="propuesta" aria-label="Solicitar propuesta">
-      <div class="fab-orb">
-        <img src="assets/logo-r-inf.webp" alt="">
-      </div>
-      <span>Propuesta</span>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="propuestas">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>Propuestas</span>
+      <span class="tab-badge" id="proposalsBadge" hidden>0</span>
     </button>
     <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="proceso">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -1557,7 +1268,114 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
   </nav>
 </div>
 
-<!-- BOTTOM SHEET: DETALLE DE SERVICIO -->
+<!-- BOTTOM SHEET 1: FILTRAR SERVICIOS -->
+<div class="sheet-backdrop" id="filterSheet" role="dialog" aria-modal="true" aria-labelledby="filterSheetTitle">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-hdr">
+      <div>
+        <div class="view-kicker">Bottom Sheet · Filtros</div>
+        <h3 id="filterSheetTitle">Filtrar soluciones</h3>
+      </div>
+      <button type="button" class="sheet-close" data-close-sheet aria-label="Cerrar filtros">×</button>
+    </div>
+
+    <h4>Categoría</h4>
+    <div class="chip-wrap" id="filterCatChips">
+      <button type="button" class="choice-chip selected" data-fcat="all">Todas</button>
+      <button type="button" class="choice-chip" data-fcat="web">Web &amp; E-commerce</button>
+      <button type="button" class="choice-chip" data-fcat="marca">Marca</button>
+      <button type="button" class="choice-chip" data-fcat="crm">CRM &amp; Automatización</button>
+      <button type="button" class="choice-chip" data-fcat="forex">Mercados / Forex</button>
+    </div>
+
+    <h4>Objetivo principal</h4>
+    <div class="chip-wrap" id="filterGoalChips">
+      <button type="button" class="choice-chip selected" data-fgoal="all">Cualquiera</button>
+      <button type="button" class="choice-chip" data-fgoal="ventas">Vender más</button>
+      <button type="button" class="choice-chip" data-fgoal="automatizar">Automatizar</button>
+      <button type="button" class="choice-chip" data-fgoal="autoridad">Autoridad visual</button>
+      <button type="button" class="choice-chip" data-fgoal="trading">Trading / Indicadores</button>
+    </div>
+
+    <h4>Tiempo de entrega</h4>
+    <div class="chip-wrap" id="filterTimeChips">
+      <button type="button" class="choice-chip selected" data-ftime="all">Todos</button>
+      <button type="button" class="choice-chip" data-ftime="rapido">Rápido (5–10 días)</button>
+      <button type="button" class="choice-chip" data-ftime="integral">Sistema integral</button>
+    </div>
+
+    <div class="sheet-footer">
+      <button type="button" class="btn-secondary" id="resetFiltersBtn">Limpiar</button>
+      <button type="button" class="btn-primary" id="applyFiltersBtn">Ver resultados</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM SHEET 2: CREAR PROPUESTA (ACCIONADO POR EL FAB) -->
+<div class="sheet-backdrop" id="createSheet" role="dialog" aria-modal="true" aria-labelledby="createSheetTitle">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-hdr">
+      <div>
+        <div class="view-kicker">Nueva solicitud · WhatsApp</div>
+        <h3 id="createSheetTitle">Crear propuesta a medida</h3>
+      </div>
+      <button type="button" class="sheet-close" data-close-sheet aria-label="Cerrar creador">×</button>
+    </div>
+
+    <form id="createProposalForm" novalidate>
+      <div style="position:absolute;left:-9999px" aria-hidden="true">
+        <label>No llenar<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="inpNombre">Tu nombre</label>
+        <input class="field-input" id="inpNombre" name="nombre" type="text" placeholder="Ej. Carlos Mendoza" autocomplete="name" required>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">¿Qué solución necesitas?</span>
+        <div class="chip-wrap" id="createServiceChips">
+          <button type="button" class="choice-chip selected" data-val="Landing Page / Sitio Web">Landing / Web</button>
+          <button type="button" class="choice-chip" data-val="Tienda Online (E-commerce)">E-commerce</button>
+          <button type="button" class="choice-chip" data-val="CRM y Automatización de Leads">CRM y Automatización</button>
+          <button type="button" class="choice-chip" data-val="Identidad de Marca">Identidad de Marca</button>
+          <button type="button" class="choice-chip" data-val="Análisis Forex / Pine Script">Forex / Pine Script</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">Plazo ideal <span>(Opcional)</span></span>
+        <div class="chip-wrap" id="createPlazoChips">
+          <button type="button" class="choice-chip" data-plazo="Lo antes posible">Lo antes posible</button>
+          <button type="button" class="choice-chip" data-plazo="En 2 a 4 semanas">En 2–4 semanas</button>
+          <button type="button" class="choice-chip" data-plazo="Solo cotizando">Solo cotizando</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="inpDetalle">Detalles del proyecto <span>(Opcional)</span></label>
+        <textarea class="field-textarea" id="inpDetalle" name="detalle" placeholder="Cuéntame brevemente tu objetivo o qué deseas automatizar..."></textarea>
+      </div>
+
+      <div class="preview-box">
+        <div class="preview-hdr"><span>Vista previa WhatsApp</span><span>+51 989 171 838</span></div>
+        <p class="preview-text" id="waPreview"></p>
+      </div>
+
+      <div style="display:grid;gap:9px">
+        <button type="submit" class="btn-primary">
+          <span>Crear y guardar en Propuestas</span>
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+        <button type="button" class="btn-secondary" id="createAndSendWaBtn">Crear y abrir WhatsApp ahora</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- BOTTOM SHEET 3: DETALLE DE SERVICIO -->
 <div class="sheet-backdrop" id="serviceSheet" role="dialog" aria-modal="true" aria-labelledby="srvSheetTitle">
   <div class="sheet">
     <div class="sheet-handle"></div>
@@ -1572,13 +1390,13 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
     <h4>Entregables incluidos</h4>
     <ul class="srv-bullets" id="srvSheetList"></ul>
     <button type="button" class="btn-primary" id="srvSheetCta">
-      <span>Cotizar este servicio</span>
+      <span>Crear propuesta de este servicio</span>
       <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
     </button>
   </div>
 </div>
 
-<!-- BOTTOM SHEET: GUÍA DE INSTALACIÓN ANDROID Y APPLE iOS -->
+<!-- BOTTOM SHEET 4: INSTALACIÓN ANDROID Y APPLE iOS -->
 <div class="sheet-backdrop" id="installSheet" role="dialog" aria-modal="true" aria-labelledby="installSheetTitle">
   <div class="sheet">
     <div class="sheet-handle"></div>
@@ -1589,31 +1407,28 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
       </div>
       <button type="button" class="sheet-close" data-close-sheet aria-label="Cerrar">×</button>
     </div>
-    <p>Accede en pantalla completa con el ícono oficial de <strong>Robert Jiménez</strong> en Android y Apple iPhone, sin ocupar espacio de tiendas.</p>
-
+    <p>Accede en pantalla completa con el emblema oficial <strong>R∞</strong> en Android y Apple iPhone.</p>
     <div class="install-box">
       <h4>Android (Chrome / Edge)</h4>
       <ol>
-        <li>Toca el menú <strong>⋮</strong> en la esquina superior derecha.</li>
+        <li>Toca el menú <strong>⋮</strong> arriba a la derecha.</li>
         <li>Selecciona <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.</li>
-        <li>Confirma en <strong>Instalar</strong> y listo.</li>
+        <li>Confirma en <strong>Instalar</strong>.</li>
       </ol>
     </div>
-
     <div class="install-box">
       <h4>Apple iPhone / iPad (Safari)</h4>
       <ol>
         <li>Abre esta página en <strong>Safari</strong>.</li>
-        <li>Toca el botón <strong>Compartir</strong> (cuadro con flecha hacia arriba).</li>
-        <li>Desliza y elige <strong>Agregar a inicio</strong> → <strong>Agregar</strong>.</li>
+        <li>Toca <strong>Compartir</strong> (cuadro con flecha hacia arriba).</li>
+        <li>Elige <strong>Agregar a inicio</strong> → <strong>Agregar</strong>.</li>
       </ol>
     </div>
-
     <button type="button" class="btn-primary" data-close-sheet>Entendido</button>
   </div>
 </div>
 
-<!-- BOTTOM SHEET: PRIVACIDAD Y TÉRMINOS -->
+<!-- BOTTOM SHEET 5: AVISO DE PRIVACIDAD -->
 <div class="sheet-backdrop" id="privacySheet" role="dialog" aria-modal="true" aria-labelledby="privacySheetTitle">
   <div class="sheet">
     <div class="sheet-handle"></div>
@@ -1625,20 +1440,19 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
       <button type="button" class="sheet-close" data-close-sheet aria-label="Cerrar">×</button>
     </div>
     <h4>Uso de la información</h4>
-    <p>Los datos ingresados en el formulario se utilizan exclusivamente para preparar tu propuesta comercial y contactarte vía WhatsApp. No se almacenan en bases de datos de terceros ni se comparten con fines publicitarios.</p>
+    <p>Los datos ingresados se mantienen únicamente en la sesión actual y se envían solo cuando decides abrir WhatsApp. No se almacenan en bases de datos de terceros ni en cookies de seguimiento.</p>
     <h4>Términos de uso</h4>
-    <p>El contenido de esta página es informativo y puede copiarse solo con autorización escrita. Las consultas enviadas por WhatsApp no constituyen contrato hasta que se acepte una propuesta por escrito. Los alcances, plazos y precios se definen en cada propuesta.</p>
+    <p>El contenido de esta app es informativo. Las consultas enviadas por WhatsApp no constituyen contrato hasta que se acepte una propuesta por escrito con alcances, plazos e inversión definidos.</p>
     <button type="button" class="btn-primary" data-close-sheet>Entendido</button>
   </div>
 </div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (() => {
   'use strict';
 
   const WA_PHONE = '51989171838';
+
   const PILLARS = [
     {
       title: '01 · ESTRATEGIA & MARCA',
@@ -1654,76 +1468,115 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
     }
   ];
 
-  const SERVICES = {
-    web: {
+  const SERVICES = [
+    {
+      id: 'web',
+      cat: 'web',
+      goal: 'ventas',
+      time: 'rapido',
       kicker: '01 // WEB & E-COMMERCE',
       title: 'Webs y tiendas online diseñadas para convertir',
       desc: 'Sitios ultrarrápidos con arquitectura moderna, copy persuasivo y experiencia móvil sin fricción para transformar visitas en ventas reales.',
+      tags: ['5–10 días', 'Vender más'],
       selectVal: 'Landing Page / Sitio Web',
-      items: [
+      bullets: [
         'Landing pages de alta conversión y sitios corporativos',
         'Tiendas online completas con carrito y pasarelas de pago',
-        'Optimización SEO técnico y velocidad de carga superior',
-        'Entrega habitual de landing page entre 5 y 10 días hábiles'
+        'Optimización SEO técnico y velocidad de carga superior'
       ]
     },
-    marca: {
+    {
+      id: 'marca',
+      cat: 'marca',
+      goal: 'autoridad',
+      time: 'rapido',
       kicker: '02 // MARCA',
       title: 'Identidad visual con autoridad',
       desc: 'Sistemas gráficos coherentes que elevan el valor percibido de tu oferta desde el primer impacto visual.',
+      tags: ['5–10 días', 'Autoridad visual'],
       selectVal: 'Identidad de Marca',
-      items: [
+      bullets: [
         'Logotipo, paleta cromática y sistema tipográfico',
-        'Manual de marca y activos listos para web y redes',
-        'Dirección visual coherente en todos tus puntos de contacto'
+        'Manual de marca y activos listos para web y redes'
       ]
     },
-    crm: {
+    {
+      id: 'crm',
+      cat: 'crm',
+      goal: 'automatizar',
+      time: 'integral',
       kicker: '03 // CRM & AUTOMATIZACIÓN',
       title: 'Flujos automáticos y control de leads',
       desc: 'Conecta tus formularios directamente con WhatsApp, correo y paneles de seguimiento para no perder ni un solo cliente potencial.',
+      tags: ['Sistema integral', 'Automatizar'],
+      hasPipeline: true,
       selectVal: 'CRM y Automatización de Leads',
-      items: [
+      bullets: [
         'Captura automática B2B y B2C con alertas inmediatas',
-        'Integraciones con Google Workspace, APIs y webhooks',
-        'Conexión directa entre formularios web, CRM, WhatsApp y correo'
+        'Integraciones con Google Workspace, APIs y webhooks'
       ]
     },
-    forex: {
+    {
+      id: 'forex',
+      cat: 'forex',
+      goal: 'trading',
+      time: 'integral',
       kicker: '04 // MERCADOS',
       title: 'Análisis cuantitativo y estructura Forex',
       desc: 'Lectura institucional de liquidez, correlaciones intermercado y desarrollo de herramientas técnicas a medida.',
+      tags: ['Sistema integral', 'Trading'],
       selectVal: 'Análisis Forex / Pine Script',
-      items: [
+      bullets: [
         'Mapeo de liquidez multi-temporalidad y estructura',
-        'Indicadores personalizados en Pine Script y métricas de riesgo',
-        'Herramientas técnicas construidas a medida de tu operativa'
+        'Indicadores personalizados en Pine Script y métricas de riesgo'
       ]
     }
+  ];
+
+  // =========================================================================
+  // SNACKBAR CON ACCIÓN DESHACER
+  // =========================================================================
+  const snackEl = document.getElementById('snackbar');
+  const snackMsg = document.getElementById('snackMsg');
+  const snackUndoBtn = document.getElementById('snackUndoBtn');
+  const snackCloseBtn = document.getElementById('snackCloseBtn');
+  const snackBar = document.getElementById('snackBar');
+  let snackTimer = null;
+  let currentUndo = null;
+
+  const hideSnackbar = () => {
+    clearTimeout(snackTimer);
+    snackEl.classList.remove('open');
+    currentUndo = null;
   };
 
-  // Toast helper
-  const toastEl = document.getElementById('toast');
-  let toastTimer = null;
-  const showToast = msg => {
-    toastEl.textContent = msg;
-    toastEl.classList.add('on');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('on'), 2800);
+  const showSnackbar = (msg, undoCallback = null) => {
+    clearTimeout(snackTimer);
+    snackEl.classList.remove('open');
+    // Force reflow so the 5.2s progress bar restarts cleanly
+    void snackBar.offsetWidth;
+    snackMsg.textContent = msg;
+    currentUndo = typeof undoCallback === 'function' ? undoCallback : null;
+    snackUndoBtn.hidden = !currentUndo;
+    snackEl.classList.add('open');
+    snackTimer = setTimeout(hideSnackbar, 5200);
   };
 
-  const hideToast = () => {
-    clearTimeout(toastTimer);
-    toastEl.classList.remove('on');
-  };
+  snackUndoBtn.addEventListener('click', () => {
+    const fn = currentUndo;
+    hideSnackbar();
+    if (fn) fn();
+  });
+  snackCloseBtn.addEventListener('click', hideSnackbar);
 
-  // Tab navigation
+  // =========================================================================
+  // TAB BAR NAVEGACIÓN
+  // =========================================================================
   const tabs = document.querySelectorAll('.tab-btn[data-tab]');
   const views = document.querySelectorAll('.view');
   const appMain = document.getElementById('appMain');
 
   const switchTab = name => {
-    hideToast();
     tabs.forEach(btn => {
       const on = btn.dataset.tab === name;
       btn.classList.toggle('active', on);
@@ -1735,46 +1588,34 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
   };
 
   tabs.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
-  document.querySelectorAll('[data-go]').forEach(el => {
-    el.addEventListener('click', () => switchTab(el.dataset.go));
-  });
 
-  // Hash deep-linking (for manifest shortcuts)
   const initHash = location.hash.replace('#', '');
-  if (['inicio', 'servicios', 'propuesta', 'proceso', 'contacto'].includes(initHash)) {
+  if (['inicio', 'servicios', 'propuestas', 'proceso', 'contacto'].includes(initHash)) {
     switchTab(initHash);
   }
 
-  // Aurora intensity toggle
-  const auroraToggle = document.getElementById('auroraToggle');
-  const auroraLabel = document.getElementById('auroraLabel');
-  if (auroraToggle) {
-    auroraToggle.addEventListener('click', () => {
-      const subtle = document.body.classList.toggle('aurora-subtle');
-      auroraLabel.textContent = subtle ? 'Aurora: Sutil' : 'Aurora: Intensa';
-    });
-  }
-
-  // Hero Pillar switcher
-  const pBtns = document.querySelectorAll('.pillar-btn[data-pillar]');
-  const pTitle = document.getElementById('pillarTitle');
-  const pDesc = document.getElementById('pillarDesc');
-  pBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const idx = Number(btn.dataset.pillar) || 0;
-      pBtns.forEach(b => {
-        const on = b === btn;
-        b.classList.toggle('on', on);
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-      pTitle.textContent = PILLARS[idx].title;
-      pDesc.textContent = PILLARS[idx].desc;
-    });
+  // Aurora mode toggle & Pillars
+  document.getElementById('auroraToggle').addEventListener('click', () => {
+    const subtle = document.body.classList.toggle('aurora-subtle');
+    document.getElementById('auroraLabel').textContent = subtle ? 'Aurora: Sutil' : 'Aurora: Intensa';
   });
 
-  // Bottom Sheets management
+  const pBtns = document.querySelectorAll('.pillar-btn[data-pillar]');
+  pBtns.forEach(btn => btn.addEventListener('click', () => {
+    const idx = Number(btn.dataset.pillar) || 0;
+    pBtns.forEach(b => {
+      const on = b === btn;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.getElementById('pillarTitle').textContent = PILLARS[idx].title;
+    document.getElementById('pillarDesc').textContent = PILLARS[idx].desc;
+  }));
+
+  // =========================================================================
+  // BOTTOM SHEETS CONTROLLER
+  // =========================================================================
   const openSheet = id => {
-    hideToast();
     const el = document.getElementById(id);
     if (el) el.classList.add('open');
   };
@@ -1792,73 +1633,220 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllSheets(); });
 
-  // Service detail bottom sheet
+  // =========================================================================
+  // BOTTOM SHEET PARA FILTRAR SERVICIOS
+  // =========================================================================
+  let filters = { cat: 'all', goal: 'all', time: 'all' };
+  let draftFilters = { ...filters };
+
+  const LABEL_MAP = {
+    cat: { web: 'Web & E-commerce', marca: 'Marca', crm: 'CRM & Automatización', forex: 'Mercados / Forex' },
+    goal: { ventas: 'Vender más', automatizar: 'Automatizar', autoridad: 'Autoridad visual', trading: 'Trading' },
+    time: { rapido: '5–10 días', integral: 'Sistema integral' }
+  };
+
+  const getFilteredServices = f => SERVICES.filter(s =>
+    (f.cat === 'all' || s.cat === f.cat) &&
+    (f.goal === 'all' || s.goal === f.goal) &&
+    (f.time === 'all' || s.time === f.time)
+  );
+
+  const syncFilterChipsUI = f => {
+    document.querySelectorAll('#filterCatChips .choice-chip').forEach(c => c.classList.toggle('selected', c.dataset.fcat === f.cat));
+    document.querySelectorAll('#filterGoalChips .choice-chip').forEach(c => c.classList.toggle('selected', c.dataset.fgoal === f.goal));
+    document.querySelectorAll('#filterTimeChips .choice-chip').forEach(c => c.classList.toggle('selected', c.dataset.ftime === f.time));
+    const n = getFilteredServices(f).length;
+    document.getElementById('applyFiltersBtn').textContent = `Ver ${n} resultado${n === 1 ? '' : 's'}`;
+  };
+
   let activeServiceSelect = 'Landing Page / Sitio Web';
-  const openServiceDetail = id => {
-    const data = SERVICES[id];
-    if (!data) return;
-    document.getElementById('srvSheetKicker').textContent = data.kicker;
-    document.getElementById('srvSheetTitle').textContent = data.title;
-    document.getElementById('srvSheetDesc').textContent = data.desc;
+  const openServiceDetail = srv => {
+    document.getElementById('srvSheetKicker').textContent = srv.kicker;
+    document.getElementById('srvSheetTitle').textContent = srv.title;
+    document.getElementById('srvSheetDesc').textContent = srv.desc;
     const ul = document.getElementById('srvSheetList');
     ul.innerHTML = '';
-    data.items.forEach(txt => {
+    srv.bullets.forEach(txt => {
       const li = document.createElement('li');
       li.textContent = txt;
       ul.appendChild(li);
     });
-    activeServiceSelect = data.selectVal;
+    activeServiceSelect = srv.selectVal;
     openSheet('serviceSheet');
   };
 
-  document.querySelectorAll('.srv-card[data-service-id]').forEach(card => {
-    card.addEventListener('click', () => openServiceDetail(card.dataset.serviceId));
-    card.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openServiceDetail(card.dataset.serviceId);
-      }
+  const renderServices = () => {
+    const matches = getFilteredServices(filters);
+    const activeCount = [filters.cat, filters.goal, filters.time].filter(v => v !== 'all').length;
+
+    const badge = document.getElementById('filterCountBadge');
+    badge.textContent = String(activeCount);
+    badge.hidden = activeCount === 0;
+
+    document.getElementById('servicesCountText').textContent =
+      `Mostrando ${matches.length} de ${SERVICES.length} soluciones disponibles.`;
+
+    const bar = document.getElementById('activeFiltersBar');
+    bar.innerHTML = '';
+    if (activeCount > 0) {
+      bar.hidden = false;
+      ['cat', 'goal', 'time'].forEach(k => {
+        if (filters[k] !== 'all') {
+          const pill = document.createElement('span');
+          pill.className = 'filter-pill';
+          pill.textContent = LABEL_MAP[k][filters[k]];
+          bar.appendChild(pill);
+        }
+      });
+      const clr = document.createElement('button');
+      clr.type = 'button';
+      clr.className = 'filter-clear-link';
+      clr.textContent = 'Limpiar';
+      clr.addEventListener('click', () => clearFiltersWithUndo());
+      bar.appendChild(clr);
+    } else {
+      bar.hidden = true;
+    }
+
+    const list = document.getElementById('servicesList');
+    list.innerHTML = '';
+    if (!matches.length) {
+      const empty = document.createElement('div');
+      empty.className = 'glass-card empty-state';
+      empty.innerHTML = `
+        <h3>Sin coincidencias exactas</h3>
+        <p>Prueba combinando otros filtros o limpia la selección para ver los 4 servicios.</p>
+        <button type="button" class="btn-secondary" id="emptyResetBtn">Restablecer filtros</button>
+      `;
+      list.appendChild(empty);
+      empty.querySelector('#emptyResetBtn').addEventListener('click', () => clearFiltersWithUndo());
+      return;
+    }
+
+    matches.forEach(s => {
+      const card = document.createElement('article');
+      card.className = 'glass-card srv-card';
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      const pipelineHtml = s.hasPipeline
+        ? '<div class="pipeline" aria-hidden="true"><span class="pipe-node">LEAD WEB</span><span class="pipe-wire"></span><span class="pipe-node">CRM</span><span class="pipe-wire"></span><span class="pipe-node">WHATSAPP</span></div>'
+        : '';
+      card.innerHTML = `
+        <div class="srv-top"><span class="srv-idx">${s.kicker}</span></div>
+        <div class="srv-tags">${s.tags.map(t => `<span class="srv-tag">${t}</span>`).join('')}</div>
+        <h3>${s.title}</h3>
+        <p>${s.desc}</p>
+        ${pipelineHtml}
+        <ul class="srv-bullets">${s.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="srv-foot"><span>Ver alcance y cotizar</span><span>→</span></div>
+      `;
+      card.addEventListener('click', () => openServiceDetail(s));
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openServiceDetail(s); }
+      });
+      list.appendChild(card);
     });
+  };
+
+  const clearFiltersWithUndo = () => {
+    const prev = { ...filters };
+    const hadAny = prev.cat !== 'all' || prev.goal !== 'all' || prev.time !== 'all';
+    filters = { cat: 'all', goal: 'all', time: 'all' };
+    draftFilters = { ...filters };
+    syncFilterChipsUI(draftFilters);
+    renderServices();
+    if (hadAny) {
+      showSnackbar('Filtros restablecidos', () => {
+        filters = { ...prev };
+        draftFilters = { ...prev };
+        syncFilterChipsUI(draftFilters);
+        renderServices();
+      });
+    }
+  };
+
+  document.getElementById('openFilterBtn').addEventListener('click', () => {
+    draftFilters = { ...filters };
+    syncFilterChipsUI(draftFilters);
+    openSheet('filterSheet');
+  });
+  document.getElementById('quickFilterBtn').addEventListener('click', () => {
+    switchTab('servicios');
+    draftFilters = { ...filters };
+    syncFilterChipsUI(draftFilters);
+    openSheet('filterSheet');
   });
 
-  // Proposal composer state
+  document.querySelectorAll('#filterCatChips .choice-chip').forEach(c => {
+    c.addEventListener('click', () => { draftFilters.cat = c.dataset.fcat; syncFilterChipsUI(draftFilters); });
+  });
+  document.querySelectorAll('#filterGoalChips .choice-chip').forEach(c => {
+    c.addEventListener('click', () => { draftFilters.goal = c.dataset.fgoal; syncFilterChipsUI(draftFilters); });
+  });
+  document.querySelectorAll('#filterTimeChips .choice-chip').forEach(c => {
+    c.addEventListener('click', () => { draftFilters.time = c.dataset.ftime; syncFilterChipsUI(draftFilters); });
+  });
+
+  document.getElementById('applyFiltersBtn').addEventListener('click', () => {
+    const prev = { ...filters };
+    filters = { ...draftFilters };
+    closeAllSheets();
+    renderServices();
+    const changed = prev.cat !== filters.cat || prev.goal !== filters.goal || prev.time !== filters.time;
+    if (changed) {
+      const count = getFilteredServices(filters).length;
+      showSnackbar(`Filtros aplicados (${count} resultado${count === 1 ? '' : 's'})`, () => {
+        filters = { ...prev };
+        draftFilters = { ...prev };
+        renderServices();
+      });
+    }
+  });
+
+  document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+    closeAllSheets();
+    clearFiltersWithUndo();
+  });
+
+  renderServices();
+
+  // =========================================================================
+  // FAB PARA CREAR PROPUESTAS + LISTA EN SESIÓN + DESHACER
+  // =========================================================================
+  let proposals = [];
+  let nextId = 1;
   let selectedService = 'Landing Page / Sitio Web';
   let selectedPlazo = '';
+
   const inpNombre = document.getElementById('inpNombre');
   const inpDetalle = document.getElementById('inpDetalle');
   const waPreview = document.getElementById('waPreview');
-  const serviceChips = document.querySelectorAll('#serviceChips .choice-chip');
-  const plazoChips = document.querySelectorAll('#plazoChips .choice-chip');
+  const createForm = document.getElementById('createProposalForm');
+
+  const buildMsg = (nombre, servicio, plazo, detalle) => [
+    `Hola Robert, soy *${nombre || '[Tu nombre]'}*.`,
+    `Me interesa una propuesta para: *${servicio}*.`,
+    plazo ? `Plazo ideal: ${plazo}.` : '',
+    detalle ? `Detalles: ${detalle}` : ''
+  ].filter(Boolean).join('\n');
+
+  const updatePreview = () => {
+    waPreview.textContent = buildMsg(inpNombre.value.trim(), selectedService, selectedPlazo, inpDetalle.value.trim());
+  };
 
   const selectServiceChip = val => {
     selectedService = val;
-    serviceChips.forEach(c => c.classList.toggle('selected', c.dataset.val === val));
+    document.querySelectorAll('#createServiceChips .choice-chip').forEach(c => c.classList.toggle('selected', c.dataset.val === val));
     updatePreview();
   };
 
-  const buildWaMessage = () => {
-    const nombre = (inpNombre.value || '').trim() || '[Tu nombre]';
-    const detalle = (inpDetalle.value || '').trim();
-    return [
-      `Hola Robert, soy *${nombre}*.`,
-      `Me interesa una propuesta para: *${selectedService}*.`,
-      selectedPlazo ? `Plazo ideal: ${selectedPlazo}.` : '',
-      detalle ? `Detalles: ${detalle}` : ''
-    ].filter(Boolean).join('\n');
-  };
-
-  const updatePreview = () => {
-    if (waPreview) waPreview.textContent = buildWaMessage();
-  };
-
-  serviceChips.forEach(chip => {
-    chip.addEventListener('click', () => selectServiceChip(chip.dataset.val));
+  document.querySelectorAll('#createServiceChips .choice-chip').forEach(c => {
+    c.addEventListener('click', () => selectServiceChip(c.dataset.val));
   });
-  plazoChips.forEach(chip => {
-    chip.addEventListener('click', () => {
-      const val = chip.dataset.plazo;
-      selectedPlazo = selectedPlazo === val ? '' : val;
-      plazoChips.forEach(c => c.classList.toggle('selected', c.dataset.plazo === selectedPlazo));
+  document.querySelectorAll('#createPlazoChips .choice-chip').forEach(c => {
+    c.addEventListener('click', () => {
+      selectedPlazo = selectedPlazo === c.dataset.plazo ? '' : c.dataset.plazo;
+      document.querySelectorAll('#createPlazoChips .choice-chip').forEach(x => x.classList.toggle('selected', x.dataset.plazo === selectedPlazo));
       updatePreview();
     });
   });
@@ -1866,47 +1854,131 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
   inpDetalle.addEventListener('input', updatePreview);
   updatePreview();
 
+  const openCreator = (presetService = null) => {
+    if (presetService) selectServiceChip(presetService);
+    updatePreview();
+    openSheet('createSheet');
+  };
+
+  document.getElementById('fabCreate').addEventListener('click', () => openCreator());
+  document.getElementById('quickCreateBtn').addEventListener('click', () => openCreator());
   document.getElementById('srvSheetCta').addEventListener('click', () => {
     closeAllSheets();
-    selectServiceChip(activeServiceSelect);
-    switchTab('propuesta');
-    showToast('Servicio preseleccionado en tu propuesta');
+    openCreator(activeServiceSelect);
   });
 
-  // Form submit -> WhatsApp
-  const leadForm = document.getElementById('appLeadForm');
-  leadForm.addEventListener('submit', e => {
-    e.preventDefault();
-    if (leadForm.website.value) return;
-    const nombre = inpNombre.value.trim();
-    if (!nombre) {
-      showToast('Ingresa tu nombre para preparar la propuesta.');
-      inpNombre.focus();
-      return;
-    }
-    const msg = buildWaMessage();
-    const url = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`;
-    showToast('Abriendo WhatsApp con tu solicitud...');
-    window.open(url, '_blank', 'noopener,noreferrer');
-  });
-
-  // Copy helpers
   const copyText = text => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text)
-        .then(() => showToast('Copiado al portapapeles'))
-        .catch(() => showToast('No se pudo copiar automáticamente'));
+        .then(() => showSnackbar('Copiado al portapapeles'))
+        .catch(() => showSnackbar('Listo para pegar'));
     } else {
-      showToast('Copiado listo');
+      showSnackbar('Copiado al portapapeles');
     }
   };
-
-  document.getElementById('copyMsgBtn').addEventListener('click', () => copyText(buildWaMessage()));
   document.querySelectorAll('[data-copy]').forEach(btn => {
     btn.addEventListener('click', () => copyText(btn.dataset.copy));
   });
 
-  // Smart Android & Apple iOS PWA Install handling
+  const renderProposals = () => {
+    const badge = document.getElementById('proposalsBadge');
+    badge.textContent = String(proposals.length);
+    badge.hidden = proposals.length === 0;
+
+    const list = document.getElementById('proposalsList');
+    list.innerHTML = '';
+
+    if (!proposals.length) {
+      const empty = document.createElement('div');
+      empty.className = 'glass-card empty-state';
+      empty.innerHTML = `
+        <h3>Aún no has creado propuestas</h3>
+        <p>Toca el botón flotante <strong>+ Crear</strong> abajo a la derecha para armar tu primera solicitud estructurada para WhatsApp.</p>
+        <button type="button" class="btn-primary btn-compact" id="emptyCreateBtn">+ Crear mi primera propuesta</button>
+      `;
+      list.appendChild(empty);
+      empty.querySelector('#emptyCreateBtn').addEventListener('click', () => openCreator());
+      return;
+    }
+
+    proposals.forEach(item => {
+      const card = document.createElement('article');
+      card.className = 'glass-card draft-card';
+      const waUrl = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(item.message)}`;
+      card.innerHTML = `
+        <div class="draft-top">
+          <span class="draft-badge">${item.servicio}</span>
+          <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-dim)">${item.hora}</span>
+        </div>
+        <h3>${item.nombre}</h3>
+        <p class="draft-meta">${item.plazo ? 'Plazo: ' + item.plazo : 'Sin plazo específico'}</p>
+        <div class="draft-msg"></div>
+        <div class="draft-actions">
+          <a class="btn-primary btn-compact" href="${waUrl}" target="_blank" rel="noopener noreferrer">Enviar WhatsApp →</a>
+          <button type="button" class="btn-secondary btn-compact" data-copy-id="${item.id}">Copiar</button>
+          <button type="button" class="btn-danger" data-del-id="${item.id}">Eliminar</button>
+        </div>
+      `;
+      card.querySelector('.draft-msg').textContent = item.message;
+      card.querySelector(`[data-copy-id="${item.id}"]`).addEventListener('click', () => copyText(item.message));
+      card.querySelector(`[data-del-id="${item.id}"]`).addEventListener('click', () => {
+        const idx = proposals.findIndex(p => p.id === item.id);
+        if (idx === -1) return;
+        const [removed] = proposals.splice(idx, 1);
+        renderProposals();
+        showSnackbar(`Propuesta de ${removed.nombre} eliminada`, () => {
+          proposals.splice(idx, 0, removed);
+          renderProposals();
+        });
+      });
+      list.appendChild(card);
+    });
+  };
+
+  const createNewProposal = (openWhatsAppNow = false) => {
+    if (createForm.website.value) return;
+    const nombre = inpNombre.value.trim();
+    if (!nombre) {
+      showSnackbar('Ingresa tu nombre para crear la propuesta');
+      inpNombre.focus();
+      return;
+    }
+    const detalle = inpDetalle.value.trim();
+    const message = buildMsg(nombre, selectedService, selectedPlazo, detalle);
+    const now = new Date();
+    const hora = now.toTimeString().slice(0, 5);
+    const created = { id: nextId++, nombre, servicio: selectedService, plazo: selectedPlazo, detalle, message, hora };
+    proposals.unshift(created);
+    inpDetalle.value = '';
+    selectedPlazo = '';
+    document.querySelectorAll('#createPlazoChips .choice-chip').forEach(x => x.classList.remove('selected'));
+    updatePreview();
+
+    closeAllSheets();
+    switchTab('propuestas');
+    renderProposals();
+
+    showSnackbar(`Propuesta creada para ${created.nombre}`, () => {
+      proposals = proposals.filter(p => p.id !== created.id);
+      renderProposals();
+    });
+
+    if (openWhatsAppNow) {
+      const url = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+  };
+
+  createForm.addEventListener('submit', e => {
+    e.preventDefault();
+    createNewProposal(false);
+  });
+  document.getElementById('createAndSendWaBtn').addEventListener('click', () => createNewProposal(true));
+  renderProposals();
+
+  // =========================================================================
+  // PWA INSTALL HANDLING (ANDROID + APPLE iOS)
+  // =========================================================================
   let deferredPrompt = null;
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const isStandalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -1925,7 +1997,7 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
     if (installHint) installHint.textContent = 'Lista para instalarse con 1 toque en tu Android.';
   });
 
-  const handleInstallClick = () => {
+  const handleInstall = () => {
     if (deferredPrompt) {
       deferredPrompt.prompt();
       deferredPrompt.userChoice.finally(() => { deferredPrompt = null; });
@@ -1933,10 +2005,9 @@ body.aurora-subtle .aurora-ribbon.r2 { opacity: 0.20; }
       openSheet('installSheet');
     }
   };
-  document.getElementById('hdrInstallBtn').addEventListener('click', handleInstallClick);
-  document.getElementById('bannerInstallBtn').addEventListener('click', handleInstallClick);
+  document.getElementById('hdrInstallBtn').addEventListener('click', handleInstall);
+  document.getElementById('bannerInstallBtn').addEventListener('click', handleInstall);
 
-  // Register Service Worker safely on HTTP/HTTPS
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {});

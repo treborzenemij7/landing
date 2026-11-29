@@ -42,7 +42,7 @@
       "name": "Solicitar propuesta",
       "short_name": "Propuesta",
       "description": "Preparar propuesta directa por WhatsApp",
-      "url": "./app.html#propuesta",
+      "url": "./app.html#propuestas",
       "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
