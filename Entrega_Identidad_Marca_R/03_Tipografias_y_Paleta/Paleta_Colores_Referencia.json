@@ -1,0 +1,151 @@
+{
+  "marca": "Robert Jiménez · Emblema R∞",
+  "version": "2026.1",
+  "degradado_oficial": "linear-gradient(135deg, #34D399 0%, #1E9E7E 28%, #E6C06A 58%, #FAE8B6 76%, #2B3234 100%)",
+  "colores": [
+    {
+      "name": "Obsidiana Aurora",
+      "hex": "#040A0C",
+      "rgb": [
+        4,
+        10,
+        12
+      ],
+      "cmyk": [
+        85,
+        65,
+        60,
+        92
+      ],
+      "pantone": "Black 6 C"
+    },
+    {
+      "name": "Verde Talo Profundo",
+      "hex": "#0B5A46",
+      "rgb": [
+        11,
+        90,
+        70
+      ],
+      "cmyk": [
+        88,
+        0,
+        56,
+        45
+      ],
+      "pantone": "3302 C"
+    },
+    {
+      "name": "Verde Talo Luminoso",
+      "hex": "#1E9E7E",
+      "rgb": [
+        30,
+        158,
+        126
+      ],
+      "cmyk": [
+        78,
+        0,
+        52,
+        8
+      ],
+      "pantone": "3275 C"
+    },
+    {
+      "name": "Aurora Esmeralda",
+      "hex": "#4BE8B0",
+      "rgb": [
+        75,
+        232,
+        176
+      ],
+      "cmyk": [
+        62,
+        0,
+        42,
+        0
+      ],
+      "pantone": "3385 C"
+    },
+    {
+      "name": "Dorado Metalico",
+      "hex": "#E6C06A",
+      "rgb": [
+        230,
+        192,
+        106
+      ],
+      "cmyk": [
+        10,
+        22,
+        68,
+        0
+      ],
+      "pantone": "871 C / 4515 C"
+    },
+    {
+      "name": "Oro Champagne",
+      "hex": "#FAE8B6",
+      "rgb": [
+        250,
+        232,
+        182
+      ],
+      "cmyk": [
+        2,
+        8,
+        32,
+        0
+      ],
+      "pantone": "7506 C"
+    },
+    {
+      "name": "Oro Antiguo",
+      "hex": "#9C7430",
+      "rgb": [
+        156,
+        116,
+        48
+      ],
+      "cmyk": [
+        28,
+        45,
+        88,
+        22
+      ],
+      "pantone": "872 C"
+    },
+    {
+      "name": "Grafito Obsidiana",
+      "hex": "#2B3234",
+      "rgb": [
+        43,
+        50,
+        52
+      ],
+      "cmyk": [
+        72,
+        58,
+        55,
+        65
+      ],
+      "pantone": "432 C"
+    },
+    {
+      "name": "Marfil Editorial",
+      "hex": "#F4EDE0",
+      "rgb": [
+        244,
+        237,
+        224
+      ],
+      "cmyk": [
+        3,
+        5,
+        11,
+        0
+      ],
+      "pantone": "Warm Gray 1 C"
+    }
+  ]
+}

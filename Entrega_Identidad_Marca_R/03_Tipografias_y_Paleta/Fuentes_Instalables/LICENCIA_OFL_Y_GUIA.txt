@@ -1,0 +1,20 @@
+SISTEMA TIPOGRÁFICO OFICIAL — ROBERT JIMÉNEZ (MARCA R∞)
+========================================================
+
+1. DISPLAY & INTERFAZ (SANS-SERIF GEOMÉTRICA):
+   - Web / Apple / Windows: SF Pro Display, Segoe UI, Helvetica Neue
+   - Fuente instalable incluida (Licencia SIL OFL 1.1): LiberationSans-Regular.ttf, LiberationSans-Bold.ttf
+   - Uso: Titulares principales, botones, navegación y cuerpo de lectura.
+
+2. EDITORIAL DE ACENTO (SERIF CURSIVA):
+   - Web / Editorial: Iowan Old Style, Palatino Linotype, Georgia (Italic)
+   - Fuente instalable incluida (Licencia SIL OFL 1.1): LiberationSerif-Regular.ttf, LiberationSerif-Italic.ttf
+   - Uso: Énfasis elegantes en cursiva dentro de titulares ("que traen clientes.").
+
+3. TÉCNICA & METADATOS (MONOSPACE):
+   - Web / Código: SF Mono, Menlo, Consolas
+   - Fuente instalable incluida (Licencia SIL OFL 1.1): LiberationMono-Regular.ttf, LiberationMono-Bold.ttf
+   - Uso: Etiquetas numéricas (01 // WEB), badges de estado y fichas técnicas.
+
+LICENCIA:
+Los archivos .ttf incluidos pertenecen a la familia Liberation Fonts distribuidos bajo licencia libre SIL Open Font License (OFL 1.1), permitidos para uso comercial, web e impresión sin regalías.
