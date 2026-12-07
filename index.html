@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#040a0c">
+<meta name="theme-color" content="#141514">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -40,26 +40,34 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 </script>
 <style>
 :root {
-  --bg: #040a0c;
-  --bg-deep: #030709;
-  --surface: rgba(7, 19, 24, 0.36);
-  --surface-strong: rgba(6, 16, 21, 0.48);
-  --ink: #f4ede0;
-  --ink-soft: rgba(244, 237, 224, 0.80);
-  --ink-dim: rgba(244, 237, 224, 0.52);
-  --gold: #e6c06a;
-  --gold-hi: #fae8b6;
-  --gold-lo: #9c7430;
-  --aurora: #4be8b0;
+  --emerald-noir: #14261E;
+  --antique-gold: #9B7844;
+  --stone-oyster: #BDB4A8;
+  --onyx-ink: #141514;
+  /* Tonos derivados de la paleta (mismo matiz, distinta luminosidad) */
+  --antique-gold-hi: #C9A66B;
+  --antique-gold-lo: #6E5530;
+  --emerald-lit: #7FAF98;
+  --bg: var(--onyx-ink);
+  --bg-deep: #0e0f0e;
+  --surface: rgba(20, 38, 30, 0.36);
+  --surface-strong: rgba(20, 38, 30, 0.48);
+  --ink: #E6E0D6;
+  --ink-soft: rgba(189, 180, 168, 0.80);
+  --ink-dim: rgba(189, 180, 168, 0.52);
+  --gold: var(--antique-gold-hi);
+  --gold-hi: #D9BE8C;
+  --gold-lo: var(--antique-gold);
+  --aurora: var(--emerald-lit);
   --line: rgba(255, 255, 255, 0.14);
-  --line-gold: rgba(250, 232, 182, 0.38);
-  --glass-bg: linear-gradient(148deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 30%, rgba(75, 232, 176, 0.035) 64%, rgba(4, 12, 16, 0.42) 100%);
+  --line-gold: rgba(201, 166, 107, 0.38);
+  --glass-bg: linear-gradient(148deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 30%, rgba(127, 175, 152, 0.035) 64%, rgba(20, 38, 30, 0.42) 100%);
   --glass-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.32),
     inset 1px 0 0 rgba(255, 255, 255, 0.12),
-    inset 0 -1px 0 rgba(230, 192, 106, 0.14),
-    inset 0 0 28px rgba(75, 232, 176, 0.045),
-    0 20px 52px rgba(0, 0, 0, 0.42);
+    inset 0 -1px 0 rgba(155, 120, 68, 0.14),
+    inset 0 0 28px rgba(127, 175, 152, 0.045),
+    0 20px 52px rgba(20, 21, 20, 0.42);
   --font-display: "SF Pro Display", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
   --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
@@ -89,7 +97,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-::selection { background: rgba(230, 192, 106, 0.34); color: #fff; }
+::selection { background: rgba(155, 120, 68, 0.34); color: #fff; }
 h1, h2, h3, .lead { text-wrap: balance; }
 p { margin: 0; }
 a { color: inherit; }
@@ -165,7 +173,7 @@ a { color: inherit; }
 .cursor-ring {
   width: 34px;
   height: 34px;
-  border: 1px solid rgba(244, 237, 224, 0.36);
+  border: 1px solid rgba(189, 180, 168, 0.36);
   border-radius: 50%;
   transform: translate(-50%, -50%);
   display: grid;
@@ -179,13 +187,13 @@ a { color: inherit; }
   width: 48px;
   height: 48px;
   border-color: var(--gold);
-  background: rgba(230, 192, 106, 0.08);
+  background: rgba(155, 120, 68, 0.08);
 }
 .cursor-ring.mode-3d {
   width: 60px;
   height: 60px;
   border-color: var(--aurora);
-  background: rgba(75, 232, 176, 0.08);
+  background: rgba(127, 175, 152, 0.08);
 }
 @media (hover: none), (pointer: coarse) {
   .cursor-dot, .cursor-ring { display: none !important; }
@@ -200,16 +208,16 @@ a { color: inherit; }
   z-index: 60;
   transition: background 0.35s var(--ease), border-color 0.35s var(--ease), backdrop-filter 0.35s var(--ease), box-shadow 0.35s var(--ease);
   border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-  background: linear-gradient(180deg, rgba(4, 12, 16, 0.52), rgba(4, 12, 16, 0.12));
+  background: linear-gradient(180deg, rgba(20, 38, 30, 0.52), rgba(20, 38, 30, 0.12));
   -webkit-backdrop-filter: blur(12px) saturate(140%);
   backdrop-filter: blur(12px) saturate(140%);
 }
 .nav-wrap.scrolled {
-  background: linear-gradient(180deg, rgba(8, 22, 27, 0.78), rgba(4, 13, 17, 0.72));
+  background: linear-gradient(180deg, rgba(20, 38, 30, 0.78), rgba(20, 38, 30, 0.72));
   -webkit-backdrop-filter: blur(26px) saturate(175%) brightness(1.06);
   backdrop-filter: blur(26px) saturate(175%) brightness(1.06);
   border-bottom-color: rgba(255, 255, 255, 0.16);
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 12px 34px rgba(0, 0, 0, 0.38);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 12px 34px rgba(20, 21, 20, 0.38);
 }
 .nav {
   max-width: var(--maxw);
@@ -235,12 +243,12 @@ a { color: inherit; }
   width: auto;
   display: block;
   flex: none;
-  filter: drop-shadow(0 2px 10px rgba(30, 158, 126, 0.32));
+  filter: drop-shadow(0 2px 10px rgba(62, 122, 98, 0.32));
   transition: transform 0.35s var(--ease), filter 0.35s var(--ease);
 }
 .brand:hover .brand-logo {
   transform: scale(1.05);
-  filter: drop-shadow(0 0 10px rgba(230, 192, 106, 0.45));
+  filter: drop-shadow(0 0 10px rgba(155, 120, 68, 0.45));
 }
 .nav-links {
   display: flex;
@@ -282,7 +290,7 @@ a { color: inherit; }
   height: 42px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: var(--radius-pill);
-  background: var(--glass-bg), rgba(6, 17, 22, 0.42);
+  background: var(--glass-bg), rgba(20, 38, 30, 0.42);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   backdrop-filter: blur(18px) saturate(160%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
@@ -300,7 +308,7 @@ a { color: inherit; }
   padding: 18px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: var(--radius-card);
-  background: var(--glass-bg), rgba(5, 16, 20, 0.86);
+  background: var(--glass-bg), rgba(20, 38, 30, 0.86);
   -webkit-backdrop-filter: blur(28px) saturate(175%);
   backdrop-filter: blur(28px) saturate(175%);
   box-shadow: var(--glass-shadow);
@@ -340,14 +348,14 @@ a { color: inherit; }
   text-decoration: none;
   cursor: pointer;
   color: var(--ink);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 45%, rgba(6, 18, 23, 0.42) 100%);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 45%, rgba(20, 38, 30, 0.42) 100%);
   border: 1px solid rgba(255, 255, 255, 0.24);
   -webkit-backdrop-filter: blur(20px) saturate(165%) brightness(1.06);
   backdrop-filter: blur(20px) saturate(165%) brightness(1.06);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.36),
     inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-    0 10px 28px rgba(0, 0, 0, 0.30);
+    0 10px 28px rgba(20, 21, 20, 0.30);
   position: relative;
   overflow: hidden;
   transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease), box-shadow 0.25s var(--ease);
@@ -355,12 +363,12 @@ a { color: inherit; }
 .btn.tick-frame { border-radius: var(--radius-pill); }
 .btn svg { width: 16px; height: 16px; flex: none; transition: transform 0.25s var(--ease); }
 .btn:hover {
-  border-color: rgba(250, 232, 182, 0.56);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(230, 192, 106, 0.14) 55%, rgba(8, 22, 28, 0.48) 100%);
+  border-color: rgba(201, 166, 107, 0.56);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(155, 120, 68, 0.14) 55%, rgba(20, 38, 30, 0.48) 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.48),
-    0 12px 32px rgba(0, 0, 0, 0.36),
-    0 0 22px rgba(75, 232, 176, 0.12);
+    0 12px 32px rgba(20, 21, 20, 0.36),
+    0 0 22px rgba(127, 175, 152, 0.12);
 }
 .btn:hover svg { transform: translateX(3px); }
 .btn:active { transform: scale(0.98); }
@@ -370,14 +378,14 @@ a { color: inherit; }
 }
 
 .btn.primary {
-  background: linear-gradient(180deg, #fffdf8 0%, #f5ebd8 58%, #e6d4b3 100%);
-  color: #071012;
+  background: linear-gradient(180deg, #E6E0D6 0%, #BDB4A8 58%, #A39A8D 100%);
+  color: #141514;
   border-color: rgba(255, 255, 255, 0.72);
   font-weight: 600;
   box-shadow:
     inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
-    inset 0 -1px 2px rgba(156, 116, 48, 0.26),
-    0 10px 30px rgba(0, 0, 0, 0.34);
+    inset 0 -1px 2px rgba(155, 120, 68, 0.26),
+    0 10px 30px rgba(20, 21, 20, 0.34);
 }
 .btn.primary::before {
   content: "";
@@ -388,12 +396,12 @@ a { color: inherit; }
   transition: transform 0.65s var(--ease);
 }
 .btn.primary:hover {
-  background: linear-gradient(180deg, #fff6df 0%, var(--gold-hi) 60%, var(--gold) 100%);
+  background: linear-gradient(180deg, #D9BE8C 0%, var(--gold-hi) 60%, var(--gold) 100%);
   border-color: rgba(255, 248, 224, 0.85);
-  color: #071012;
+  color: #141514;
   box-shadow:
     inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
-    0 14px 36px rgba(230, 192, 106, 0.28);
+    0 14px 36px rgba(155, 120, 68, 0.28);
 }
 .btn.primary:hover::before { transform: translateX(130%); }
 
@@ -428,8 +436,8 @@ main {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 56% 62% at 18% 42%, rgba(3, 9, 11, 0.56) 0%, transparent 76%),
-    linear-gradient(180deg, rgba(3, 9, 11, 0.36) 0%, transparent 24%, transparent 78%, rgba(3, 9, 11, 0.58) 100%);
+    radial-gradient(ellipse 56% 62% at 18% 42%, rgba(20, 21, 20, 0.56) 0%, transparent 76%),
+    linear-gradient(180deg, rgba(20, 21, 20, 0.36) 0%, transparent 24%, transparent 78%, rgba(20, 21, 20, 0.58) 100%);
   z-index: -1;
 }
 .hero-grid {
@@ -468,7 +476,7 @@ h1 {
   line-height: 0.98;
   letter-spacing: -0.035em;
   color: var(--ink);
-  text-shadow: 0 6px 32px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 6px 32px rgba(20, 21, 20, 0.55);
 }
 h1 em {
   font-family: var(--font-serif);
@@ -483,7 +491,7 @@ h1 em {
   line-height: 1.6;
   color: var(--ink-soft);
   margin: 0 0 32px;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
+  text-shadow: 0 2px 16px rgba(20, 21, 20, 0.65);
 }
 .hero-cta {
   display: flex;
@@ -544,7 +552,7 @@ h1 em {
   text-transform: uppercase;
   color: var(--ink-soft);
   pointer-events: none;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(5, 14, 18, 0.44));
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(20, 38, 30, 0.44));
   padding: 5px 12px;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -557,7 +565,7 @@ h1 em {
   margin-top: 4px;
   padding: 15px 18px;
   border-radius: var(--radius-card);
-  background: var(--glass-bg), rgba(6, 17, 22, 0.34);
+  background: var(--glass-bg), rgba(20, 38, 30, 0.34);
 }
 .pillar-tabs {
   display: grid;
@@ -566,9 +574,9 @@ h1 em {
   margin-bottom: 12px;
   padding: 4px;
   border-radius: var(--radius-pill);
-  background: rgba(3, 10, 14, 0.38);
+  background: rgba(20, 21, 20, 0.38);
   border: 1px solid rgba(255, 255, 255, 0.10);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.36);
+  box-shadow: inset 0 1px 2px rgba(20, 21, 20, 0.36);
 }
 .pillar-tab {
   appearance: none;
@@ -586,10 +594,10 @@ h1 em {
 }
 .pillar-tab:hover { color: var(--ink); background: rgba(255, 255, 255, 0.08); }
 .pillar-tab.on {
-  color: #071012;
-  background: linear-gradient(180deg, #fff5da 0%, var(--gold-hi) 52%, var(--gold) 100%);
+  color: #141514;
+  background: linear-gradient(180deg, #D9BE8C 0%, var(--gold-hi) 52%, var(--gold) 100%);
   border-color: rgba(255, 255, 255, 0.65);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 14px rgba(230, 192, 106, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 14px rgba(155, 120, 68, 0.28);
   font-weight: 600;
 }
 .pillar-readout {
@@ -630,10 +638,10 @@ h1 em {
   padding: 7px 14px;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.11), rgba(4, 14, 18, 0.42));
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.11), rgba(20, 38, 30, 0.42));
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   backdrop-filter: blur(18px) saturate(160%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 10px 26px rgba(0, 0, 0, 0.30);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 10px 26px rgba(20, 21, 20, 0.30);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.14em;
@@ -661,7 +669,7 @@ h1 em {
   cursor: pointer;
   transition: border-color 0.2s, background 0.2s, color 0.2s;
 }
-.aurora-toggle:hover { border-color: var(--aurora); background: rgba(75, 232, 176, 0.16); color: #fff; }
+.aurora-toggle:hover { border-color: var(--aurora); background: rgba(127, 175, 152, 0.16); color: #fff; }
 
 .hero-metrics {
   width: min(430px, 100%);
@@ -670,7 +678,7 @@ h1 em {
   gap: 14px;
   padding: 15px 20px;
   border-radius: var(--radius-card);
-  background: var(--glass-bg), rgba(6, 17, 22, 0.34);
+  background: var(--glass-bg), rgba(20, 38, 30, 0.34);
 }
 .metric-val {
   display: block;
@@ -695,7 +703,7 @@ h1 em {
   overflow: hidden;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(4, 12, 16, 0.45));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(20, 38, 30, 0.45));
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   backdrop-filter: blur(20px) saturate(160%);
   padding: 15px 0;
@@ -815,18 +823,18 @@ h1 em {
   opacity: 0;
   z-index: 0;
   transition: opacity 0.35s var(--ease);
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.16), rgba(75, 232, 176, 0.08) 38%, rgba(230, 192, 106, 0.05) 60%, transparent 72%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.16), rgba(127, 175, 152, 0.08) 38%, rgba(155, 120, 68, 0.05) 60%, transparent 72%);
 }
 .card:hover::before { opacity: 1; }
 .card:hover {
   border-color: rgba(255, 255, 255, 0.32);
-  background: linear-gradient(148deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.06) 32%, rgba(75, 232, 176, 0.05) 65%, rgba(5, 16, 21, 0.48) 100%), rgba(8, 22, 28, 0.42);
+  background: linear-gradient(148deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.06) 32%, rgba(127, 175, 152, 0.05) 65%, rgba(20, 38, 30, 0.48) 100%), rgba(20, 38, 30, 0.42);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
     inset 1px 0 0 rgba(255, 255, 255, 0.18),
-    inset 0 -1px 0 rgba(230, 192, 106, 0.24),
-    inset 0 0 36px rgba(75, 232, 176, 0.07),
-    0 26px 64px rgba(0, 0, 0, 0.48);
+    inset 0 -1px 0 rgba(155, 120, 68, 0.24),
+    inset 0 0 36px rgba(127, 175, 152, 0.07),
+    0 26px 64px rgba(20, 21, 20, 0.48);
 }
 .card-top {
   display: flex;
@@ -850,7 +858,7 @@ h1 em {
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.20);
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 6px 16px rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 6px 16px rgba(20, 21, 20, 0.25);
 }
 .card-ico svg {
   width: 20px;
@@ -906,8 +914,8 @@ h1 em {
   padding: 14px 16px;
   border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.07), rgba(3, 10, 14, 0.56));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 2px 10px rgba(0, 0, 0, 0.28);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.07), rgba(20, 21, 20, 0.56));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 2px 10px rgba(20, 21, 20, 0.28);
   font-family: var(--font-mono);
   font-size: 11.5px;
   letter-spacing: 0.06em;
@@ -916,15 +924,15 @@ h1 em {
 .pipe-node {
   padding: 6px 12px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(250, 232, 182, 0.30);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(230, 192, 106, 0.08));
+  border: 1px solid rgba(201, 166, 107, 0.30);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(155, 120, 68, 0.08));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
   white-space: nowrap;
 }
 .pipe-wire {
   flex: 1;
   height: 1px;
-  background: rgba(244, 237, 224, 0.18);
+  background: rgba(189, 180, 168, 0.18);
   position: relative;
   overflow: hidden;
   min-width: 18px;
@@ -1132,22 +1140,22 @@ input, select, textarea {
   padding: 14px 16px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 16px;
-  background: rgba(3, 10, 14, 0.56);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 2px 8px rgba(0, 0, 0, 0.28);
+  background: rgba(20, 21, 20, 0.56);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 2px 8px rgba(20, 21, 20, 0.28);
   color: var(--ink);
   font-family: var(--font-display);
   font-size: 15.5px;
   transition: border-color 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 textarea { resize: vertical; min-height: 84px; max-height: 180px; }
-input::placeholder, textarea::placeholder { color: rgba(244, 237, 224, 0.36); }
+input::placeholder, textarea::placeholder { color: rgba(189, 180, 168, 0.36); }
 input:focus, select:focus, textarea:focus {
-  border-color: rgba(250, 232, 182, 0.65);
-  background: rgba(5, 16, 21, 0.78);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 0 4px rgba(230, 192, 106, 0.14);
+  border-color: rgba(201, 166, 107, 0.65);
+  background: rgba(20, 38, 30, 0.78);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 0 4px rgba(155, 120, 68, 0.14);
   outline: none;
 }
-select option { background: #071215; color: var(--ink); }
+select option { background: #14261E; color: var(--ink); }
 form .btn.primary { width: 100%; min-height: 52px; font-size: 15.5px; margin-top: 4px; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-note { font-size: 13px; color: var(--ink-dim); line-height: 1.5; }
@@ -1157,7 +1165,7 @@ form .btn.primary { width: 100%; min-height: 52px; font-size: 15.5px; margin-top
 .site-footer {
   margin-top: 108px;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
-  background: linear-gradient(180deg, rgba(8, 22, 28, 0.52), rgba(3, 9, 12, 0.82));
+  background: linear-gradient(180deg, rgba(20, 38, 30, 0.52), rgba(20, 21, 20, 0.82));
   -webkit-backdrop-filter: blur(22px) saturate(160%);
   backdrop-filter: blur(22px) saturate(160%);
 }
@@ -1242,7 +1250,7 @@ form .btn.primary { width: 100%; min-height: 52px; font-size: 15.5px; margin-top
   transition: transform 0.45s var(--ease);
 }
 .dock.on { transform: translateY(0); }
-.dock .btn { width: 100%; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55); }
+.dock .btn { width: 100%; box-shadow: 0 14px 36px rgba(20, 21, 20, 0.55); }
 @media (min-width: 861px) { .dock { display: none; } }
 
 /* LEGAL DIALOG & TOAST — LIQUID GLASS */
@@ -1254,13 +1262,13 @@ dialog {
   width: calc(100% - 32px);
   max-height: 84vh;
   color: var(--ink);
-  background: var(--glass-bg), rgba(6, 17, 22, 0.88);
+  background: var(--glass-bg), rgba(20, 38, 30, 0.88);
   -webkit-backdrop-filter: blur(28px) saturate(170%);
   backdrop-filter: blur(28px) saturate(170%);
   box-shadow: var(--glass-shadow);
 }
 dialog::backdrop {
-  background: rgba(2, 6, 8, 0.68);
+  background: rgba(20, 21, 20, 0.68);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
@@ -1279,7 +1287,7 @@ dialog::backdrop {
   padding: 13px 24px;
   border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: var(--radius-pill);
-  background: var(--glass-bg), rgba(6, 17, 22, 0.88);
+  background: var(--glass-bg), rgba(20, 38, 30, 0.88);
   -webkit-backdrop-filter: blur(24px) saturate(170%);
   backdrop-filter: blur(24px) saturate(170%);
   box-shadow: var(--glass-shadow);
@@ -1374,11 +1382,11 @@ dialog::backdrop {
   min-width: 1.45ch;
   border-radius: 5px;
   color: var(--gold-hi);
-  background: linear-gradient(180deg, rgba(24, 48, 56, 0.85) 0%, rgba(14, 30, 36, 0.88) 48.5%, rgba(4, 9, 11, 0.96) 49%, rgba(8, 20, 25, 0.92) 52%, rgba(5, 13, 17, 0.94) 100%);
+  background: linear-gradient(180deg, rgba(31, 61, 49, 0.85) 0%, rgba(20, 38, 30, 0.88) 48.5%, rgba(20, 21, 20, 0.96) 49%, rgba(20, 38, 30, 0.92) 52%, rgba(20, 38, 30, 0.94) 100%);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    0 2px 8px rgba(0, 0, 0, 0.42);
+    0 2px 8px rgba(20, 21, 20, 0.42);
   line-height: 1.15;
 }
 .sf-cell.sf-tile::after {
@@ -1388,19 +1396,19 @@ dialog::backdrop {
   right: 0;
   top: 50%;
   height: 1px;
-  background: rgba(0, 0, 0, 0.88);
-  box-shadow: 0 1px 0 rgba(244, 237, 224, 0.08);
+  background: rgba(20, 21, 20, 0.88);
+  box-shadow: 0 1px 0 rgba(189, 180, 168, 0.08);
   pointer-events: none;
   z-index: 2;
 }
 .sf-cell.sf-tile.sf-flipping {
   box-shadow:
-    inset 0 0 0 1px rgba(75, 232, 176, 0.45),
-    0 0 10px rgba(230, 192, 106, 0.24),
-    0 2px 6px rgba(0, 0, 0, 0.55);
+    inset 0 0 0 1px rgba(127, 175, 152, 0.45),
+    0 0 10px rgba(155, 120, 68, 0.24),
+    0 2px 6px rgba(20, 21, 20, 0.55);
 }
 .sf-cell.sf-tile.sf-flipping .sf-glyph {
-  color: #fff6dc;
+  color: #E6E0D6;
   animation: sfTileFlap 90ms ease-in-out infinite;
 }
 .sf-cell.sf-tile.sf-locked {
@@ -1999,27 +2007,27 @@ dialog::backdrop {
         vec3 c1 = auroraCurtain(
           fan + vec2(0.0, 0.0), t,
           0.44, 0.075, 2.5, 0.36, 3.6,
-          vec3(0.95, 0.78, 0.44), // warm champagne gold base
-          vec3(0.20, 0.92, 0.64), // luminous arctic emerald
-          vec3(0.05, 0.48, 0.56)  // deep northern teal crown
+          vec3(0.79, 0.65, 0.42), // antique gold base
+          vec3(0.31, 0.54, 0.45), // emerald lit
+          vec3(0.12, 0.24, 0.19)  // emerald noir crown
         );
 
         // Curtain 2: Higher sweeping mint-teal northern ribbon dancing across upper right & center
         vec3 c2 = auroraCurtain(
           fan + vec2(-0.22, -0.06), t + 9.4,
           0.52, 0.095, 1.9, -0.27, 2.9,
-          vec3(0.32, 0.94, 0.68),
-          vec3(0.14, 0.82, 0.66),
-          vec3(0.04, 0.38, 0.48)
+          vec3(0.50, 0.69, 0.60),
+          vec3(0.25, 0.46, 0.38),
+          vec3(0.08, 0.20, 0.16)
         ) * 0.88;
 
         // Curtain 3: Warm amber-emerald low mist veil curling right behind the central/right saddle peaks
         vec3 c3 = auroraCurtain(
           fan + vec2(0.14, 0.04), t + 18.2,
           0.38, 0.055, 3.2, 0.42, 4.8,
-          vec3(0.94, 0.74, 0.40),
-          vec3(0.42, 0.88, 0.62),
-          vec3(0.08, 0.54, 0.58)
+          vec3(0.61, 0.47, 0.27),
+          vec3(0.37, 0.58, 0.48),
+          vec3(0.10, 0.22, 0.18)
         ) * 0.75;
 
         vec3 total = c1 + c2 + c3;
@@ -2034,8 +2042,8 @@ dialog::backdrop {
       vec3 fastAuroraBounce(float x, float t) {
         float w1 = 0.5 + 0.5 * sin(x * 3.4 - t * 0.45 + sin(x * 1.8 + t * 0.24));
         float w2 = 0.5 + 0.5 * cos(x * 2.5 + t * 0.34);
-        vec3 emerald = vec3(0.18, 0.88, 0.64) * w1;
-        vec3 gold    = vec3(0.92, 0.74, 0.42) * w2 * 0.78;
+        vec3 emerald = vec3(0.25, 0.46, 0.38) * w1;
+        vec3 gold    = vec3(0.61, 0.47, 0.27) * w2 * 0.78;
         return (emerald + gold) * (0.38 + 0.62 * smoothstep(-0.35, 0.65, x));
       }
 
@@ -2089,7 +2097,7 @@ dialog::backdrop {
         mtnUV = clamp(mtnUV, 0.001, 0.999);
         vec2 texUV = vec2(mtnUV.x, 1.0 - mtnUV.y);
 
-        vec3 bg = vec3(0.016, 0.036, 0.044);
+        vec3 bg = vec3(0.078, 0.082, 0.078);
         vec3 mask = vec3(smoothstep(0.32, 0.52, uv.y), 0.0, 0.0);
         if (u_texReady > 0.5) {
           bg = texture2D(u_bgTex, texUV).rgb;
@@ -2119,19 +2127,19 @@ dialog::backdrop {
 
         // Gently breathing warm golden valley mist behind the lone silhouette
         float mistWave = 0.5 + 0.5 * sin(uv.x * 5.2 - u_time * 0.42 + sin(uv.y * 4.0 + u_time * 0.25));
-        vec3 warmMist = vec3(0.92, 0.72, 0.42) * mistMask * (0.035 + 0.065 * mistWave);
+        vec3 warmMist = vec3(0.79, 0.65, 0.42) * mistMask * (0.035 + 0.065 * mistWave);
         col += warmMist;
 
         // Subtle live star twinkle in sky + drifting Arctic gold/emerald snow motes
         if (skyMask > 0.05) {
-          col += vec3(0.84, 0.94, 0.98) * starTwinkle(mtnUV, u_time) * skyMask;
+          col += vec3(0.74, 0.71, 0.66) * starTwinkle(mtnUV, u_time) * skyMask;
         }
         float motes = snowMotes(uv, u_time);
-        col += mix(vec3(0.45, 0.95, 0.78), vec3(0.96, 0.85, 0.58), uv.y) * motes * 0.36;
+        col += mix(vec3(0.50, 0.69, 0.60), vec3(0.79, 0.65, 0.42), uv.y) * motes * 0.36;
 
         // Scroll-choreographed atmospheric depth veil
         float scrollVeil = smoothstep(0.08, 0.36, u_scroll) * 0.54;
-        col = mix(col, vec3(0.015, 0.034, 0.042) + auroraCol * 0.36, scrollVeil);
+        col = mix(col, vec3(0.078, 0.082, 0.078) + auroraCol * 0.36, scrollVeil);
 
         float vig = 1.0 - dot((uv - 0.5) * vec2(1.12, 0.92), (uv - 0.5) * vec2(1.12, 0.92)) * 0.48;
         col *= clamp(vig, 0.62, 1.0);
@@ -2265,7 +2273,7 @@ dialog::backdrop {
     const draw = now => {
       const t = now * 0.0005;
       const w = canvas.width, h = canvas.height;
-      ctx.fillStyle = '#040a0c';
+      ctx.fillStyle = '#141514';
       ctx.fillRect(0, 0, w, h);
       if (bg.complete && bg.naturalWidth) {
         const s = Math.max(w / bg.naturalWidth, h / bg.naturalHeight);
@@ -2278,8 +2286,8 @@ dialog::backdrop {
         const gx = w * (0.42 + i * 0.18 + Math.sin(t + i * 1.7) * 0.08);
         const gy = h * (0.28 + Math.cos(t * 0.8 + i) * 0.05);
         const grad = ctx.createRadialGradient(gx, gy, 10, gx, gy, w * 0.34);
-        grad.addColorStop(0, i === 1 ? 'rgba(56,238,176,0.28)' : 'rgba(230,192,106,0.18)');
-        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        grad.addColorStop(0, i === 1 ? 'rgba(127, 175, 152, 0.24)' : 'rgba(155, 120, 68,0.18)');
+        grad.addColorStop(1, 'rgba(20, 21, 20,0)');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h * 0.65);
       }
@@ -2334,20 +2342,20 @@ dialog::backdrop {
       logoImg = imgLoader;
       logoReady = true;
       bakeTintedSlice(texDeep, [
-        [0.0, '#072c22'],
-        [0.48, '#3f3014'],
-        [1.0, '#101414']
+        [0.0, '#14261E'],
+        [0.48, '#3a2d19'],
+        [1.0, '#141514']
       ]);
       bakeTintedSlice(texMid, [
-        [0.0, '#0d5b46'],
-        [0.45, '#9d7630'],
-        [0.78, '#55421f'],
-        [1.0, '#222828']
+        [0.0, '#2b5443'],
+        [0.45, '#9B7844'],
+        [0.78, '#5a4526'],
+        [1.0, '#2a2b29']
       ]);
       bakeTintedSlice(texBevel, [
-        [0.0, '#20a380'],
-        [0.48, '#e6c06a'],
-        [1.0, '#3e4547']
+        [0.0, '#4f8a72'],
+        [0.48, '#C9A66B'],
+        [1.0, '#6b6a65']
       ]);
     };
     imgLoader.src = LOGO_IMG_URI;
@@ -2372,7 +2380,7 @@ dialog::backdrop {
       spec.addColorStop(0.0, 'rgba(255, 255, 255, 0)');
       spec.addColorStop(0.40, 'rgba(255, 250, 232, 0.06)');
       spec.addColorStop(0.50, 'rgba(255, 255, 248, 0.42)');
-      spec.addColorStop(0.60, 'rgba(250, 232, 182, 0.10)');
+      spec.addColorStop(0.60, 'rgba(201, 166, 107, 0.10)');
       spec.addColorStop(1.0, 'rgba(255, 255, 255, 0)');
       fctx.fillStyle = spec;
       fctx.fillRect(0, 0, SW, SH);
@@ -2568,9 +2576,9 @@ dialog::backdrop {
       // Soft ambient golden-aurora aura behind the floating 3D signature
       const core = projectPt([0, 0, 0], basis, w, h);
       const aura = ctx.createRadialGradient(core.x, core.y + floatY, 8, core.x, core.y + floatY, w * 0.42);
-      aura.addColorStop(0, 'rgba(230, 192, 106, 0.22)');
-      aura.addColorStop(0.45, 'rgba(75, 232, 176, 0.07)');
-      aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      aura.addColorStop(0, 'rgba(155, 120, 68, 0.22)');
+      aura.addColorStop(0.45, 'rgba(127, 175, 152, 0.07)');
+      aura.addColorStop(1, 'rgba(20, 21, 20, 0)');
       ctx.fillStyle = aura;
       ctx.fillRect(0, 0, w, h);
 
@@ -2595,7 +2603,7 @@ dialog::backdrop {
           ctx.beginPath();
           ctx.moveTo(a.x, a.y + floatY);
           ctx.lineTo(b.x, b.y + floatY);
-          ctx.strokeStyle = i % 9 === 0 ? `rgba(75, 232, 176, ${alpha * 1.25})` : `rgba(250, 232, 182, ${alpha})`;
+          ctx.strokeStyle = i % 9 === 0 ? `rgba(127, 175, 152, ${alpha * 1.25})` : `rgba(201, 166, 107, ${alpha})`;
           ctx.lineWidth = front ? 1.15 : 0.85;
           ctx.stroke();
         }
@@ -2605,7 +2613,7 @@ dialog::backdrop {
           const alpha = Math.max(0.14, Math.min(0.88, 0.58 - item.p.z * 0.25));
           ctx.beginPath();
           ctx.arc(item.p.x, item.p.y + floatY, item.m.size * item.p.s, 0, Math.PI * 2);
-          ctx.fillStyle = item.m.emerald ? `rgba(75, 232, 176, ${alpha})` : `rgba(250, 232, 182, ${alpha})`;
+          ctx.fillStyle = item.m.emerald ? `rgba(127, 175, 152, ${alpha})` : `rgba(201, 166, 107, ${alpha})`;
           ctx.fill();
         }
       };
@@ -2650,7 +2658,7 @@ dialog::backdrop {
           cx, cy
         );
         if (isFrontFace) {
-          ctx.shadowColor = 'rgba(250, 232, 182, 0.38)';
+          ctx.shadowColor = 'rgba(201, 166, 107, 0.38)';
           ctx.shadowBlur = 18;
         }
         ctx.drawImage(sprite, -SW * 0.5, -SH * 0.5, SW, SH);
@@ -2664,7 +2672,7 @@ dialog::backdrop {
       if (pulseT < 1.0) {
         ctx.beginPath();
         ctx.arc(core.x, core.y + floatY, 18 + pulseT * 74, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(75, 232, 176, ${(1 - pulseT) * 0.68})`;
+        ctx.strokeStyle = `rgba(127, 175, 152, ${(1 - pulseT) * 0.68})`;
         ctx.lineWidth = 1.6;
         ctx.stroke();
       }
