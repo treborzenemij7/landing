@@ -2373,15 +2373,15 @@ dialog::backdrop {
       // Dynamic moving specular light band reacting to 3D rotation & time
       fctx.save();
       fctx.globalCompositeOperation = 'source-atop';
-      const shift = Math.sin(ry * 1.45 + t * 0.55) * 0.55 + Math.cos(rx * 1.6) * 0.18;
-      const gx0 = SW * (0.14 + shift * 0.72);
-      const gy0 = SH * (0.06 - rx * 0.25);
-      const spec = fctx.createLinearGradient(gx0 - SW * 0.42, gy0, gx0 + SW * 0.42, gy0 + SH * 0.82);
-      spec.addColorStop(0.0, 'rgba(255, 255, 255, 0)');
-      spec.addColorStop(0.40, 'rgba(255, 250, 232, 0.06)');
-      spec.addColorStop(0.50, 'rgba(255, 255, 248, 0.42)');
-      spec.addColorStop(0.60, 'rgba(201, 166, 107, 0.10)');
-      spec.addColorStop(1.0, 'rgba(255, 255, 255, 0)');
+      const shift = Math.sin(ry * 1.25 + t * 0.42) * 0.52 + Math.cos(rx * 1.4) * 0.14;
+      const gx0 = SW * (0.16 + shift * 0.68);
+      const gy0 = SH * (0.08 - rx * 0.22);
+      const spec = fctx.createLinearGradient(gx0 - SW * 0.40, gy0, gx0 + SW * 0.40, gy0 + SH * 0.80);
+      spec.addColorStop(0.0, 'rgba(230, 224, 214, 0)');
+      spec.addColorStop(0.42, 'rgba(201, 166, 107, 0.06)');
+      spec.addColorStop(0.50, 'rgba(230, 224, 214, 0.30)');
+      spec.addColorStop(0.58, 'rgba(155, 120, 68, 0.10)');
+      spec.addColorStop(1.0, 'rgba(230, 224, 214, 0)');
       fctx.fillStyle = spec;
       fctx.fillRect(0, 0, SW, SH);
       fctx.restore();
@@ -2391,34 +2391,27 @@ dialog::backdrop {
       {
         t: '01 · ESTRATEGIA & MARCA',
         d: 'Identidad visual, posicionamiento y estructura comercial diseñada para generar confianza inmediata.',
-        rotY: -0.32, rotX: -0.14
+        rotY: -0.24, rotX: -0.09
       },
       {
         t: '02 · WEB & E-COMMERCE',
         d: 'Interfaces de alta velocidad orientadas a conversión, SEO técnico y experiencia móvil impecable.',
-        rotY: 0.44, rotX: 0.12
+        rotY: 0.34, rotX: 0.09
       },
       {
         t: '03 · CRM & AUTOMATIZACIÓN',
         d: 'Flujos conectados a WhatsApp y paneles de control para capturar y cerrar oportunidades sin fricción.',
-        rotY: -0.48, rotX: 0.10
+        rotY: -0.36, rotX: 0.08
       }
     ];
 
-    // 3 interactive 3D pillar hotspots anchored to landmarks of the JR. calligraphic signature
-    const landmarks = [
-      [0.24, -0.88, -0.14], // 01: Upper sweeping crest of the J
-      [-0.66, 0.74, -0.14], // 02: Lower calligraphic flourish of the J
-      [0.82, 0.46, -0.14]   // 03: Signature dot next to the R
-    ];
-
     let activePillar = 0;
-    let rotX = -0.08, rotY = -0.26;
-    let targetRotX = -0.08, targetRotY = -0.26;
+    let prevPillar = 0;
+    let modeBlend = 1.0;
+    let rotX = -0.09, rotY = -0.24;
+    let targetRotX = -0.09, targetRotY = -0.24;
     let isDragging = false, lastX = 0, lastY = 0, dragDist = 0;
     let pulseT = 1.0;
-    let hoveredNode = -1;
-    let projectedNodes = [];
 
     const tabs = document.querySelectorAll('.pillar-tab');
     const readout = document.getElementById('pillarReadout');
@@ -2426,7 +2419,11 @@ dialog::backdrop {
     const pDesc = document.getElementById('pilarDesc');
 
     function selectPillar(idx) {
-      activePillar = idx;
+      if (idx !== activePillar) {
+        prevPillar = activePillar;
+        activePillar = idx;
+        modeBlend = 0;
+      }
       pulseT = 0;
       targetRotY = pilares[idx].rotY;
       targetRotX = pilares[idx].rotX;
@@ -2455,21 +2452,84 @@ dialog::backdrop {
       pulseT = 0;
     });
 
-    // 3D Orbital halo ring points & constellation particles around the signature
-    const RING_N = 72;
-    const ringPts = Array.from({ length: RING_N + 1 }, (_, i) => {
-      const a = (i / RING_N) * Math.PI * 2;
-      return [Math.cos(a) * 1.24, Math.sin(a) * 0.34 + 0.04, Math.sin(a) * 1.18];
+    // =======================================================================
+    // Dotted 3D Orb Engine adapted from Jakubantalik/thinking-orbs (MIT)
+    // Tuned to wrap the R∞ emblem with honest Z-depth, dot-weight shading,
+    // and official brand palette (#14261E, #9B7844, #BDB4A8, #141514).
+    // Modes: 0 = ribbon (Marca), 1 = orbits (Web), 2 = web (CRM)
+    // =======================================================================
+    const orbLerp = (a, b, f) => a + (b - a) * f;
+    const orbFrac = x => x - Math.floor(x);
+    const orbHash = (a, b) => {
+      const h = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453;
+      return h - Math.floor(h);
+    };
+    const orbVNoise = (x, y) => {
+      const xi = Math.floor(x), yi = Math.floor(y);
+      let fx = x - xi, fy = y - yi;
+      fx = fx * fx * (3 - 2 * fx);
+      fy = fy * fy * (3 - 2 * fy);
+      const a = orbHash(xi, yi);
+      const b = orbHash(xi + 1, yi);
+      const c = orbHash(xi, yi + 1);
+      const d = orbHash(xi + 1, yi + 1);
+      return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
+    };
+    const orbFibDir = (i, n) => {
+      const golden = Math.PI * (3 - Math.sqrt(5));
+      const y = 1 - (2 * (i + 0.5)) / n;
+      const rad = Math.sqrt(Math.max(0, 1 - y * y));
+      const a = i * golden;
+      return [rad * Math.cos(a), y, rad * Math.sin(a)];
+    };
+
+    // Ellipsoid envelope proportional to the horizontal R∞ emblem
+    const ORB_RX = 1.44, ORB_RY = 1.05, ORB_RZ = 1.24;
+
+    // Precomputed deterministic Fibonacci shells & tilted orbit planes
+    const RIBBON_GHOST = Array.from({ length: 44 }, (_, i) => orbFibDir(i, 44));
+    const WEB_DIRS = Array.from({ length: 26 }, (_, i) => orbFibDir(i, 26));
+    const ORBIT_PLANES = Array.from({ length: 8 }, (_, orb) => {
+      const h1 = orbHash(orb, 1.7);
+      const h2 = orbHash(orb, 5.2);
+      const h3 = orbHash(orb, 8.9);
+      const radMul = 0.88 + 0.22 * h1;
+      const th = h1 * Math.PI * 2;
+      const phi = Math.acos(2 * h2 - 1);
+      const nx = Math.sin(phi) * Math.cos(th);
+      const ny = Math.cos(phi);
+      const nz = Math.sin(phi) * Math.sin(th);
+      let ux = -ny, uy = nx, uz = 0;
+      const ul = Math.max(1e-6, Math.hypot(ux, uy));
+      ux /= ul; uy /= ul;
+      const vx = ny * uz - nz * uy;
+      const vy = nz * ux - nx * uz;
+      const vz = nx * uy - ny * ux;
+      const speed = (0.32 + 0.48 * h3) * (h3 > 0.5 ? 1 : -1);
+      return { ux, uy, uz, vx, vy, vz, radMul, speed, phase: h2 * 6.0 };
     });
 
-    const orbitMotes = Array.from({ length: 28 }, (_, i) => ({
-      angle: (i / 28) * Math.PI * 2,
-      rad: 1.18 + (i % 3) * 0.14,
-      tilt: (i % 2 === 0 ? 0.38 : -0.44),
-      speed: 0.20 + (i % 4) * 0.055,
-      size: 1.15 + (i % 3) * 0.6,
-      emerald: i % 4 === 0
-    }));
+    function orbToneRgba(tone, depth, alpha) {
+      const d = Math.max(0, Math.min(1, depth));
+      let r, g, b;
+      if (tone === 0) {
+        // Antique Gold (#9B7844) -> Gold Hi (#C9A66B) -> Bone (#E6E0D6)
+        r = Math.round(orbLerp(155, 224, d));
+        g = Math.round(orbLerp(120, 194, d));
+        b = Math.round(orbLerp(68, 138, d));
+      } else if (tone === 1) {
+        // Emerald Noir/Lit (#2D5A47) -> Emerald Lit (#7FAF98)
+        r = Math.round(orbLerp(45, 138, d));
+        g = Math.round(orbLerp(90, 184, d));
+        b = Math.round(orbLerp(71, 162, d));
+      } else {
+        // Stone Oyster (#BDB4A8) -> Bone (#E6E0D6)
+        r = Math.round(orbLerp(148, 230, d));
+        g = Math.round(orbLerp(140, 224, d));
+        b = Math.round(orbLerp(130, 214, d));
+      }
+      return `rgba(${r},${g},${b},${Math.max(0, Math.min(1, alpha)).toFixed(3)})`;
+    }
 
     function getBasis(rx, ry) {
       const cy = Math.cos(ry), sy = Math.sin(ry);
@@ -2498,6 +2558,191 @@ dialog::backdrop {
       };
     }
 
+    // Build dotted 3D frame for a given thinking-orbs mode, split cleanly by Z
+    function appendOrbMode(modeIdx, t, basis, w, h, floatY, alphaMul, dotsOut, linesOut) {
+      if (alphaMul <= 0.01) return;
+      const rs = Math.pow(Math.min(w, h) / 310, 0.55);
+      const zToDepth = z => Math.max(0, Math.min(1, (-z / 1.55 + 1) * 0.5));
+
+      if (modeIdx === 0) {
+        // MODE 0 (Marca): Ribbon — undulating multi-lane dotted sash echoing the ∞ flow
+        for (let i = 0; i < RIBBON_GHOST.length; i++) {
+          const d = RIBBON_GHOST[i];
+          const p = projectPt([d[0] * ORB_RX * 1.02, d[1] * ORB_RY * 1.02, d[2] * ORB_RZ * 1.02], basis, w, h);
+          const depth = zToDepth(p.z);
+          dotsOut.push({
+            x: p.x, y: p.y + floatY, z: p.z,
+            r: (0.75 + 0.55 * depth) * rs,
+            tone: 1, depth,
+            a: (0.10 + 0.20 * depth) * alphaMul
+          });
+        }
+        const ya = t * 0.22;
+        const ta = 0.42 + 0.16 * Math.sin(t * 0.24);
+        const ux = Math.cos(ya), uy = 0, uz = Math.sin(ya);
+        const vx = -uz * Math.sin(ta), vy = Math.cos(ta), vz = ux * Math.sin(ta);
+        const nx = uy * vz - uz * vy;
+        const ny = uz * vx - ux * vz;
+        const nz = ux * vy - uy * vx;
+
+        const lanes = 4, segs = 68;
+        for (let lw = 0; lw < lanes; lw++) {
+          const laneOff = (lw - (lanes - 1) / 2) * 0.082;
+          const edge = Math.abs(lw - (lanes - 1) / 2) / Math.max(1, (lanes - 1) / 2);
+          for (let k = 0; k < segs; k++) {
+            const a = (k / segs) * Math.PI * 2;
+            const wob = 0.15 * Math.sin(a * 3 - t * 1.35 + lw * 0.26) + 0.06 * Math.sin(a * 5 + t * 0.92);
+            const off = laneOff + wob;
+            const x = ux * Math.cos(a) + vx * Math.sin(a) + nx * off;
+            const y = uy * Math.cos(a) + vy * Math.sin(a) + ny * off;
+            const z = uz * Math.cos(a) + vz * Math.sin(a) + nz * off;
+            const l = Math.hypot(x, y, z) || 1;
+            const p = projectPt([(x / l) * ORB_RX, (y / l) * ORB_RY, (z / l) * ORB_RZ], basis, w, h);
+            const depth = zToDepth(p.z);
+            dotsOut.push({
+              x: p.x, y: p.y + floatY, z: p.z,
+              r: (0.85 + 1.45 * depth) * (1 - 0.22 * edge) * rs,
+              tone: edge > 0.65 ? 1 : 0,
+              depth,
+              a: (0.24 + 0.64 * depth) * (1 - 0.18 * edge) * alphaMul
+            });
+          }
+        }
+      } else if (modeIdx === 1) {
+        // MODE 1 (Web): Orbits — tilted dotted tracks with fast antique-gold particles
+        const ghostN = 34, particles = 2;
+        for (let oi = 0; oi < ORBIT_PLANES.length; oi++) {
+          const o = ORBIT_PLANES[oi];
+          const rx = ORB_RX * o.radMul, ry = ORB_RY * o.radMul, rz = ORB_RZ * o.radMul;
+          for (let k = 0; k < ghostN; k++) {
+            const a = (k / ghostN) * Math.PI * 2;
+            const ca = Math.cos(a), sa = Math.sin(a);
+            const p = projectPt([
+              (o.ux * ca + o.vx * sa) * rx,
+              (o.uy * ca + o.vy * sa) * ry,
+              (o.uz * ca + o.vz * sa) * rz
+            ], basis, w, h);
+            const depth = zToDepth(p.z);
+            dotsOut.push({
+              x: p.x, y: p.y + floatY, z: p.z,
+              r: (0.85 + 0.45 * depth) * rs,
+              tone: oi % 2 === 0 ? 0 : 2,
+              depth,
+              a: (0.20 + 0.36 * depth) * alphaMul
+            });
+          }
+          for (let m = 0; m < particles; m++) {
+            const a = t * o.speed * 1.45 + (m / particles) * Math.PI * 2 + o.phase;
+            const ca = Math.cos(a), sa = Math.sin(a);
+            const p = projectPt([
+              (o.ux * ca + o.vx * sa) * rx,
+              (o.uy * ca + o.vy * sa) * ry,
+              (o.uz * ca + o.vz * sa) * rz
+            ], basis, w, h);
+            const depth = zToDepth(p.z);
+            dotsOut.push({
+              x: p.x, y: p.y + floatY, z: p.z,
+              r: (1.65 + 1.85 * depth) * rs,
+              tone: m === 0 ? 0 : 2,
+              depth: Math.min(1, depth + 0.2),
+              a: (0.58 + 0.42 * depth) * alphaMul
+            });
+          }
+        }
+      } else {
+        // MODE 2 (CRM): Web — live constellation with dynamic edges & signal packets
+        const nodeN = WEB_DIRS.length;
+        const nodes = new Array(nodeN);
+        const proj = new Array(nodeN);
+        for (let i = 0; i < nodeN; i++) {
+          const d = WEB_DIRS[i];
+          const x = d[0] + 0.28 * (orbVNoise(i * 0.31 + 9, t * 0.26) - 0.5) * 2;
+          const y = d[1] + 0.28 * (orbVNoise(i * 0.53 + 27, t * 0.22) - 0.5) * 2;
+          const z = d[2] + 0.28 * (orbVNoise(i * 0.77 + 55, t * 0.29) - 0.5) * 2;
+          const l = Math.hypot(x, y, z) || 1;
+          nodes[i] = [x / l, y / l, z / l];
+          proj[i] = projectPt([nodes[i][0] * ORB_RX, nodes[i][1] * ORB_RY, nodes[i][2] * ORB_RZ], basis, w, h);
+        }
+        const thr = 0.80;
+        for (let i = 0; i < nodeN; i++) {
+          for (let j = i + 1; j < nodeN; j++) {
+            const dist = Math.hypot(
+              nodes[i][0] - nodes[j][0],
+              nodes[i][1] - nodes[j][1],
+              nodes[i][2] - nodes[j][2]
+            );
+            if (dist >= thr) continue;
+            const p1 = proj[i], p2 = proj[j];
+            const midZ = (p1.z + p2.z) * 0.5;
+            const depth = zToDepth(midZ);
+            linesOut.push({
+              x1: p1.x, y1: p1.y + floatY,
+              x2: p2.x, y2: p2.y + floatY,
+              z: midZ,
+              tone: depth > 0.55 ? 0 : 2,
+              depth,
+              w: Math.max(0.75, 1.05 * rs),
+              a: (1 - dist / thr) * (0.24 + 0.50 * depth) * alphaMul
+            });
+          }
+        }
+        for (let i = 0; i < nodeN; i++) {
+          const p = proj[i];
+          const depth = zToDepth(p.z);
+          const pulse = 1 + 0.20 * Math.sin(t * 1.5 + i * 2.7);
+          dotsOut.push({
+            x: p.x, y: p.y + floatY, z: p.z,
+            r: (1.40 + 1.55 * depth) * pulse * rs,
+            tone: i % 2 === 0 ? 0 : 2,
+            depth,
+            a: (0.44 + 0.54 * depth) * alphaMul
+          });
+        }
+        const signals = 6;
+        for (let s = 0; s < signals; s++) {
+          const seg = Math.floor(t * 0.58 + s * 7.31);
+          const aIdx = Math.floor(orbHash(seg, s * 3.1 + 1.7) * nodeN);
+          const bIdx = Math.floor(orbHash(seg, s * 5.7 + 4.2) * nodeN);
+          if (aIdx === bIdx) continue;
+          const f = orbFrac(t * 0.58 + s * 7.31);
+          const x = orbLerp(nodes[aIdx][0], nodes[bIdx][0], f);
+          const y = orbLerp(nodes[aIdx][1], nodes[bIdx][1], f);
+          const z = orbLerp(nodes[aIdx][2], nodes[bIdx][2], f);
+          const l = Math.max(1e-6, Math.hypot(x, y, z));
+          const p = projectPt([(x / l) * ORB_RX, (y / l) * ORB_RY, (z / l) * ORB_RZ], basis, w, h);
+          const depth = zToDepth(p.z);
+          dotsOut.push({
+            x: p.x, y: p.y + floatY, z: p.z,
+            r: (2.10 + 1.85 * depth) * rs,
+            tone: 0,
+            depth: Math.min(1, depth + 0.3),
+            a: (0.68 + 0.32 * depth) * alphaMul
+          });
+        }
+      }
+    }
+
+    function paintOrbHalf(dots, lines, front) {
+      for (let i = 0; i < lines.length; i++) {
+        const l = lines[i];
+        if (front ? l.z > 0 : l.z <= 0) continue;
+        ctx.strokeStyle = orbToneRgba(l.tone, l.depth, l.a);
+        ctx.lineWidth = l.w;
+        ctx.beginPath();
+        ctx.moveTo(l.x1, l.y1);
+        ctx.lineTo(l.x2, l.y2);
+        ctx.stroke();
+      }
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
+        if (front ? d.z > 0 : d.z <= 0) continue;
+        ctx.fillStyle = orbToneRgba(d.tone, d.depth, d.a);
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
     let dpr = 1;
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2509,7 +2754,7 @@ dialog::backdrop {
     resize();
     window.addEventListener('resize', resize, { passive: true });
 
-    // Free 360° drag orbit + 3D signature landmark click
+    // Free 360° drag orbit
     shell.addEventListener('pointerdown', e => {
       isDragging = true;
       dragDist = 0;
@@ -2518,10 +2763,6 @@ dialog::backdrop {
       shell.setPointerCapture(e.pointerId);
     });
     shell.addEventListener('pointermove', e => {
-      const r = shell.getBoundingClientRect();
-      const px = e.clientX - r.left;
-      const py = e.clientY - r.top;
-
       if (isDragging) {
         const dx = e.clientX - lastX;
         const dy = e.clientY - lastY;
@@ -2534,107 +2775,76 @@ dialog::backdrop {
         shell.style.cursor = 'grab';
       }
     });
-    const endDrag = e => {
-      if (!isDragging) return;
-      isDragging = false;
-      if (dragDist < 8) {
-        const r = shell.getBoundingClientRect();
-        const px = e.clientX - r.left;
-        const py = e.clientY - r.top;
-        let hit = -1;
-        projectedNodes.forEach((v, idx) => {
-          if (Math.hypot(px - v.x, py - v.y) < 34) hit = idx;
-        });
-        if (hit >= 0) selectPillar(hit);
-      }
-    };
+    const endDrag = () => { isDragging = false; };
     shell.addEventListener('pointerup', endDrag);
     shell.addEventListener('pointercancel', endDrag);
 
     const SLICES = 22;
-    const HALF_DEPTH = 0.095;
+    const HALF_DEPTH = 0.09;
 
     const t0 = performance.now();
+    let prevNow = t0;
     function tick(now) {
+      const dt = Math.min(0.1, Math.max(0.001, (now - prevNow) * 0.001));
+      prevNow = now;
       const t = (now - t0) * 0.001;
       const w = shell.clientWidth;
       const h = shell.clientHeight;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      // Silky damped 3D orbit + alive floating breath + pointer parallax
-      const idleY = reduced ? 0 : Math.sin(t * 0.62) * 0.28 + state.smx * 0.34;
-      const idleX = reduced ? 0 : Math.cos(t * 0.46) * 0.10 - state.smy * 0.22;
-      rotY += ((targetRotY + (isDragging ? 0 : idleY)) - rotY) * 0.075;
-      rotX += ((targetRotX + (isDragging ? 0 : idleX)) - rotX) * 0.075;
-      if (pulseT < 1.0) pulseT = Math.min(1.0, pulseT + 0.024);
+      // Sculptural, damped 3D orbit + calm breathing levitation + pointer parallax
+      const idleY = reduced ? 0 : Math.sin(t * 0.44) * 0.19 + state.smx * 0.26;
+      const idleX = reduced ? 0 : Math.cos(t * 0.32) * 0.07 - state.smy * 0.15;
+      const damp = 1 - Math.exp(-4.2 * dt);
+      rotY += ((targetRotY + (isDragging ? 0 : idleY)) - rotY) * damp;
+      rotX += ((targetRotX + (isDragging ? 0 : idleX)) - rotX) * damp;
+      if (pulseT < 1.0) pulseT = Math.min(1.0, pulseT + dt * 1.45);
+      if (modeBlend < 1.0) modeBlend = Math.min(1.0, modeBlend + dt * 1.75);
 
       const basis = getBasis(rotX, rotY);
       const { ex, ey, ez } = basis;
-      const floatY = reduced ? 0 : Math.sin(t * 1.15) * 4.5;
+      const floatY = reduced ? 0 : Math.sin(t * 0.88) * 3.2;
+      const breath = reduced ? 1 : 1 + Math.sin(t * 0.88 - 0.5) * 0.012;
 
-      // Soft ambient golden-aurora aura behind the floating 3D signature
+      // Soft ambient Antique Gold & Emerald Noir aura behind the floating R∞
       const core = projectPt([0, 0, 0], basis, w, h);
-      const aura = ctx.createRadialGradient(core.x, core.y + floatY, 8, core.x, core.y + floatY, w * 0.42);
-      aura.addColorStop(0, 'rgba(155, 120, 68, 0.22)');
-      aura.addColorStop(0.45, 'rgba(127, 175, 152, 0.07)');
+      const aura = ctx.createRadialGradient(core.x, core.y + floatY, 8, core.x, core.y + floatY, w * 0.44);
+      aura.addColorStop(0, 'rgba(155, 120, 68, 0.20)');
+      aura.addColorStop(0.48, 'rgba(20, 38, 30, 0.16)');
       aura.addColorStop(1, 'rgba(20, 21, 20, 0)');
       ctx.fillStyle = aura;
       ctx.fillRect(0, 0, w, h);
 
-      // Project orbital ring & particles for true Z-occlusion (back half behind signature, front half in front)
-      const projRing = ringPts.map(pt => projectPt(pt, basis, w, h));
-      const motesProj = orbitMotes.map(m => {
-        const a = m.angle + (reduced ? 0 : t * m.speed);
-        const x = Math.cos(a) * m.rad;
-        const y = Math.sin(a) * m.rad * Math.sin(m.tilt) + 0.02;
-        const z = Math.sin(a) * m.rad * Math.cos(m.tilt);
-        return { p: projectPt([x, y, z], basis, w, h), m };
-      });
+      // Build Z-sorted thinking-orbs dot field (with smooth cross-fade on pillar switch)
+      const orbDots = [];
+      const orbLines = [];
+      const orbT = reduced ? 1.2 : t;
+      const easeBlend = modeBlend * modeBlend * (3 - 2 * modeBlend);
+      if (easeBlend < 0.999) {
+        appendOrbMode(prevPillar, orbT, basis, w, h, floatY, 1 - easeBlend, orbDots, orbLines);
+      }
+      appendOrbMode(activePillar, orbT, basis, w, h, floatY, easeBlend, orbDots, orbLines);
+      orbDots.sort((a, b) => b.z - a.z);
+      orbLines.sort((a, b) => b.z - a.z);
 
-      const drawOrbitalLayer = front => {
-        // Subtle 3D tilted orbital halo arc
-        ctx.lineCap = 'round';
-        for (let i = 0; i < RING_N; i++) {
-          const a = projRing[i], b = projRing[i + 1];
-          const midZ = (a.z + b.z) * 0.5;
-          if (front ? midZ > 0 : midZ <= 0) continue;
-          const alpha = front ? Math.max(0.10, 0.34 - midZ * 0.16) : Math.max(0.04, 0.16 - midZ * 0.08);
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y + floatY);
-          ctx.lineTo(b.x, b.y + floatY);
-          ctx.strokeStyle = i % 9 === 0 ? `rgba(127, 175, 152, ${alpha * 1.25})` : `rgba(201, 166, 107, ${alpha})`;
-          ctx.lineWidth = front ? 1.15 : 0.85;
-          ctx.stroke();
-        }
-        // Orbiting gold & aurora dust particles
-        for (const item of motesProj) {
-          if (front ? item.p.z > 0 : item.p.z <= 0) continue;
-          const alpha = Math.max(0.14, Math.min(0.88, 0.58 - item.p.z * 0.25));
-          ctx.beginPath();
-          ctx.arc(item.p.x, item.p.y + floatY, item.m.size * item.p.s, 0, Math.PI * 2);
-          ctx.fillStyle = item.m.emerald ? `rgba(127, 175, 152, ${alpha})` : `rgba(201, 166, 107, ${alpha})`;
-          ctx.fill();
-        }
-      };
+      // Far hemisphere of dotted orb field (behind the R∞ monument)
+      paintOrbHalf(orbDots, orbLines, false);
 
-      drawOrbitalLayer(false);
-
-      // Update live specular reflection on polished front face
+      // Update live brushed-metal specular sweep on front face
       updateDynamicFront(rotY, rotX, t);
 
-      // Render 22 solid extruded 3D slices sorted strictly back-to-front by world Z
-      const unit = Math.min(w, h) * 0.39;
+      // Render 22 extruded 3D slices of the R∞ monument sorted back-to-front
+      const unit = Math.min(w, h) * 0.39 * breath;
       const fov = 4.6;
-      const drawW = 2.52; // normalized R-Infinity ribbon width in local 3D units
+      const drawW = 2.48;
       const drawH = drawW * (SH / SW);
       const pxPerUnitX = drawW / SW;
       const pxPerUnitY = drawH / SH;
 
-      // Determine slice order based on which face points away from camera (ez[2] >= 0 means +z is farther)
       const startFar = ez[2] >= 0 ? 1 : -1;
       for (let i = 0; i < SLICES; i++) {
-        const frac = i / (SLICES - 1); // 0 = farthest slice, 1 = closest slice facing viewer
+        const frac = i / (SLICES - 1);
         const zLocal = startFar * HALF_DEPTH * (1 - 2 * frac);
 
         const wx = zLocal * ez[0];
@@ -2651,33 +2861,39 @@ dialog::backdrop {
         const sprite = isFrontFace ? frontCanvas : (isRearBevel ? texDeep : (isNearBevel ? texBevel : texMid));
 
         ctx.save();
-        // Combine canvas DPR with exact 3D rotated tangent plane affine projection
         ctx.transform(
           ex[0] * s * pxPerUnitX, ex[1] * s * pxPerUnitX,
           ey[0] * s * pxPerUnitY, ey[1] * s * pxPerUnitY,
           cx, cy
         );
         if (isFrontFace) {
-          ctx.shadowColor = 'rgba(201, 166, 107, 0.38)';
-          ctx.shadowBlur = 18;
+          ctx.shadowColor = 'rgba(20, 21, 20, 0.52)';
+          ctx.shadowBlur = 14;
         }
         ctx.drawImage(sprite, -SW * 0.5, -SH * 0.5, SW, SH);
         ctx.restore();
       }
 
-      // Reset transform for 2D overlay nodes & front orbital particles
+      // Reset transform for foreground dotted wave & near orb hemisphere
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Expanding aurora pulse ring centered on the 3D JR emblem when switching pillars or double-clicking
+      // Expanding dotted golden ripple on pillar switch or double-click
       if (pulseT < 1.0) {
-        ctx.beginPath();
-        ctx.arc(core.x, core.y + floatY, 18 + pulseT * 74, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(127, 175, 152, ${(1 - pulseT) * 0.68})`;
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
+        const ringR = 26 + pulseT * 92;
+        const pAlpha = (1 - pulseT) * 0.72;
+        const pDots = 36;
+        ctx.fillStyle = `rgba(201, 166, 107, ${pAlpha.toFixed(3)})`;
+        for (let k = 0; k < pDots; k++) {
+          const a = (k / pDots) * Math.PI * 2 + pulseT * 0.6;
+          const dr = 1.6 * (1 - pulseT * 0.5);
+          ctx.beginPath();
+          ctx.arc(core.x + Math.cos(a) * ringR * 1.18, core.y + floatY + Math.sin(a) * ringR * 0.86, dr, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
-      drawOrbitalLayer(true);
+      // Near hemisphere of dotted orb field (crisply in front of the R∞ monument)
+      paintOrbHalf(orbDots, orbLines, true);
 
       if (!reduced) requestAnimationFrame(tick);
     }
