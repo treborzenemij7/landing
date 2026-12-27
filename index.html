@@ -1898,8 +1898,8 @@ dialog::backdrop {
   function initAuroraWebGL() {
     const canvas = document.getElementById('aurora-canvas');
     if (!canvas) return;
-    const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' })
-            || canvas.getContext('experimental-webgl');
+    const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', preserveDrawingBuffer: true })
+            || canvas.getContext('experimental-webgl', { preserveDrawingBuffer: true });
 
     if (!gl) {
       initAurora2DFallback(canvas);
@@ -2209,6 +2209,7 @@ dialog::backdrop {
 
       const img = new Image();
       img.onload = () => {
+        if (destroyed || gl.isContextLost()) return;
         gl.activeTexture(gl.TEXTURE0 + unit);
         gl.bindTexture(gl.TEXTURE_2D, tex);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
@@ -2216,33 +2217,23 @@ dialog::backdrop {
           imgAspect = img.naturalWidth / img.naturalHeight;
         }
         loadedCount++;
+        scheduleRender();
       };
       img.src = uri;
       return tex;
     }
 
-    createTex(0, BG_DATA_URI, true);
-    createTex(1, MASK_DATA_URI, false);
-    gl.uniform1i(uBgTex, 0);
-    gl.uniform1i(uMaskTex, 1);
-
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.0);
-      canvas.width = Math.floor(window.innerWidth * dpr);
-      canvas.height = Math.floor(window.innerHeight * dpr);
-      gl.viewport(0, 0, canvas.width, canvas.height);
-    }
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-
+    let destroyed = false;
+    let rafPending = false;
     const t0 = performance.now();
     let frameCount = 0;
 
-    function render(now) {
+    function drawFrame(now) {
+      if (destroyed || gl.isContextLost()) return;
       const t = (now - t0) * 0.001 + 11.4; // start at rich mid-wave aurora phase
-      state.smx += (state.mx - state.smx) * 0.045;
-      state.smy += (state.my - state.smy) * 0.045;
-      state.sScroll += (state.scroll - state.sScroll) * 0.08;
+      state.smx += (state.mx - state.smx) * (reduced ? 1 : 0.045);
+      state.smy += (state.my - state.smy) * (reduced ? 1 : 0.045);
+      state.sScroll += (state.scroll - state.sScroll) * (reduced ? 1 : 0.08);
 
       gl.uniform1f(uTime, t);
       gl.uniform2f(uRes, canvas.width, canvas.height);
@@ -2252,25 +2243,71 @@ dialog::backdrop {
       gl.uniform1f(uImgAspect, imgAspect);
       gl.uniform1f(uTexReady, loadedCount >= 2 ? 1.0 : 0.0);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
-
       frameCount++;
-      if (!reduced || loadedCount < 2 || frameCount < 4) {
-        requestAnimationFrame(render);
+    }
+
+    function render(now) {
+      rafPending = false;
+      drawFrame(now);
+      if (!destroyed && (!reduced || loadedCount < 2 || frameCount < 4)) {
+        scheduleRender();
       }
     }
-    requestAnimationFrame(render);
+
+    function scheduleRender() {
+      if (destroyed || rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(render);
+    }
+
+    state.redrawAurora = scheduleRender;
+
+    createTex(0, BG_DATA_URI, true);
+    createTex(1, MASK_DATA_URI, false);
+    gl.uniform1i(uBgTex, 0);
+    gl.uniform1i(uMaskTex, 1);
+
+    function resize() {
+      if (destroyed) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.0);
+      const nw = Math.max(1, Math.floor(window.innerWidth * dpr));
+      const nh = Math.max(1, Math.floor(window.innerHeight * dpr));
+      if (canvas.width !== nw || canvas.height !== nh) {
+        canvas.width = nw;
+        canvas.height = nh;
+      }
+      if (!gl.isContextLost()) {
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        drawFrame(performance.now());
+      }
+      scheduleRender();
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    const onVis = () => { if (!document.hidden) scheduleRender(); };
+    document.addEventListener('visibilitychange', onVis);
+
+    const onContextLost = e => { e.preventDefault(); };
+    const onContextRestored = () => {
+      destroyed = true;
+      window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', onVis);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
+      canvas.removeEventListener('webglcontextrestored', onContextRestored);
+      initAuroraWebGL();
+    };
+    canvas.addEventListener('webglcontextlost', onContextLost, false);
+    canvas.addEventListener('webglcontextrestored', onContextRestored, false);
+
+    scheduleRender();
   }
 
   // Graceful Canvas 2D fallback if WebGL is unavailable
   function initAurora2DFallback(canvas) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    const bg = new Image();
-    bg.src = BG_DATA_URI;
-    const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-    const draw = now => {
+    let rafPending = false;
+    const drawFrame = now => {
       const t = now * 0.0005;
       const w = canvas.width, h = canvas.height;
       ctx.fillStyle = '#141514';
@@ -2292,9 +2329,33 @@ dialog::backdrop {
         ctx.fillRect(0, 0, w, h * 0.65);
       }
       ctx.restore();
-      if (!reduced) requestAnimationFrame(draw);
     };
-    requestAnimationFrame(draw);
+    const draw = now => {
+      rafPending = false;
+      drawFrame(now);
+      if (!reduced) scheduleDraw();
+    };
+    const scheduleDraw = () => {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(draw);
+    };
+    state.redrawAurora = scheduleDraw;
+    const bg = new Image();
+    bg.onload = () => { drawFrame(performance.now()); scheduleDraw(); };
+    bg.src = BG_DATA_URI;
+    const resize = () => {
+      const nw = Math.max(1, window.innerWidth), nh = Math.max(1, window.innerHeight);
+      if (canvas.width !== nw || canvas.height !== nh) {
+        canvas.width = nw;
+        canvas.height = nh;
+      }
+      drawFrame(performance.now());
+      scheduleDraw();
+    };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    scheduleDraw();
   }
 
   // =========================================================================
@@ -2337,6 +2398,14 @@ dialog::backdrop {
       g.restore();
     }
 
+    let heroRafPending = false;
+    let drawHeroFrame = null;
+    function scheduleTick() {
+      if (heroRafPending || !drawHeroFrame) return;
+      heroRafPending = true;
+      requestAnimationFrame(drawHeroFrame);
+    }
+
     const imgLoader = new Image();
     imgLoader.onload = () => {
       logoImg = imgLoader;
@@ -2357,6 +2426,7 @@ dialog::backdrop {
         [0.48, '#C9A66B'],
         [1.0, '#6b6a65']
       ]);
+      scheduleTick();
     };
     imgLoader.src = LOGO_IMG_URI;
 
@@ -2440,6 +2510,7 @@ dialog::backdrop {
           readout.style.opacity = '1';
         }, 140);
       }
+      scheduleTick();
     }
 
     tabs.forEach(btn => {
@@ -2450,6 +2521,7 @@ dialog::backdrop {
     shell.addEventListener('dblclick', () => {
       targetRotY += Math.PI * 2;
       pulseT = 0;
+      scheduleTick();
     });
 
     // =======================================================================
@@ -2747,12 +2819,15 @@ dialog::backdrop {
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       const r = shell.getBoundingClientRect();
-      canvas.width = Math.max(1, Math.floor(r.width * dpr));
-      canvas.height = Math.max(1, Math.floor(r.height * dpr));
+      const nw = Math.max(1, Math.floor(r.width * dpr));
+      const nh = Math.max(1, Math.floor(r.height * dpr));
+      if (canvas.width !== nw || canvas.height !== nh) {
+        canvas.width = nw;
+        canvas.height = nh;
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      scheduleTick();
     }
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
 
     // Free 360° drag orbit
     shell.addEventListener('pointerdown', e => {
@@ -2761,6 +2836,7 @@ dialog::backdrop {
       lastX = e.clientX;
       lastY = e.clientY;
       shell.setPointerCapture(e.pointerId);
+      scheduleTick();
     });
     shell.addEventListener('pointermove', e => {
       if (isDragging) {
@@ -2771,11 +2847,12 @@ dialog::backdrop {
         targetRotX = Math.max(-1.05, Math.min(1.05, targetRotX + dy * 0.0085));
         lastX = e.clientX;
         lastY = e.clientY;
+        scheduleTick();
       } else {
         shell.style.cursor = 'grab';
       }
     });
-    const endDrag = () => { isDragging = false; };
+    const endDrag = () => { isDragging = false; scheduleTick(); };
     shell.addEventListener('pointerup', endDrag);
     shell.addEventListener('pointercancel', endDrag);
 
@@ -2785,11 +2862,16 @@ dialog::backdrop {
     const t0 = performance.now();
     let prevNow = t0;
     function tick(now) {
+      heroRafPending = false;
       const dt = Math.min(0.1, Math.max(0.001, (now - prevNow) * 0.001));
       prevNow = now;
       const t = (now - t0) * 0.001;
       const w = shell.clientWidth;
       const h = shell.clientHeight;
+      if (w < 2 || h < 2) {
+        scheduleTick();
+        return;
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
@@ -2797,8 +2879,10 @@ dialog::backdrop {
       const idleY = reduced ? 0 : Math.sin(t * 0.44) * 0.19 + state.smx * 0.26;
       const idleX = reduced ? 0 : Math.cos(t * 0.32) * 0.07 - state.smy * 0.15;
       const damp = 1 - Math.exp(-4.2 * dt);
-      rotY += ((targetRotY + (isDragging ? 0 : idleY)) - rotY) * damp;
-      rotX += ((targetRotX + (isDragging ? 0 : idleX)) - rotX) * damp;
+      const goalY = targetRotY + (isDragging ? 0 : idleY);
+      const goalX = targetRotX + (isDragging ? 0 : idleX);
+      rotY += (goalY - rotY) * damp;
+      rotX += (goalX - rotX) * damp;
       if (pulseT < 1.0) pulseT = Math.min(1.0, pulseT + dt * 1.45);
       if (modeBlend < 1.0) modeBlend = Math.min(1.0, modeBlend + dt * 1.75);
 
@@ -2895,9 +2979,16 @@ dialog::backdrop {
       // Near hemisphere of dotted orb field (crisply in front of the R∞ monument)
       paintOrbHalf(orbDots, orbLines, true);
 
-      if (!reduced) requestAnimationFrame(tick);
+      const settling = !logoReady || modeBlend < 1.0 || pulseT < 1.0 || isDragging
+        || Math.abs(goalY - rotY) > 0.002 || Math.abs(goalX - rotX) > 0.002;
+      if (!reduced || settling) scheduleTick();
     }
-    requestAnimationFrame(tick);
+
+    drawHeroFrame = tick;
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) scheduleTick(); });
+    scheduleTick();
   }
 
   // =========================================================================
@@ -2914,6 +3005,7 @@ dialog::backdrop {
       const m = auroraModes[state.auroraModeIdx];
       state.auroraIntensity = m.val;
       auroraModeBtn.textContent = m.label;
+      if (state.redrawAurora) state.redrawAurora();
     });
   }
 
@@ -2930,6 +3022,7 @@ dialog::backdrop {
     if (progress) progress.style.transform = `scaleX(${pct})`;
     if (navbar) navbar.classList.toggle('scrolled', sy > 28);
     if (dock) dock.classList.toggle('on', sy > 420 && pct < 0.88);
+    if (state.redrawAurora) state.redrawAurora();
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
