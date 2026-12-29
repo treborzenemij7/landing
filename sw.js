@@ -1,5 +1,5 @@
 /* Service Worker — Robert Jiménez PWA (estático offline-first, cero almacenamiento de datos personales) */
-const CACHE_NAME = 'rj-aurora-pwa-v13';
+const CACHE_NAME = 'rj-aurora-pwa-v14';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const STATIC_ASSETS = [
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/logo-r-inf.webp',
+  './assets/hero-aurora-poster.jpg',
   './og-image.jpg'
 ];
 
@@ -35,6 +36,7 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (req.headers.has('range') || url.pathname.endsWith('.mp4')) return;
 
   if (req.mode === 'navigate') {
     event.respondWith(
