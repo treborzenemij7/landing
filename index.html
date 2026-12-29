@@ -1453,11 +1453,256 @@ dialog::backdrop {
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
 }
 
+/* =========================================================================
+   MODERN MOTION COMBO: KineticText · Carousel3DStrip · EditorialFooter Mask
+   ========================================================================= */
+
+/* 1. KINETIC TEXT (lineStagger + offsetBadge) */
+.kt-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.kt-inner {
+  display: block;
+  will-change: transform, opacity;
+}
+html.anim .kt-ready .kt-inner {
+  transform: translateY(108%);
+  opacity: 0.01;
+  transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease;
+}
+html.anim .kt-ready.kt-in .kt-inner {
+  transform: translateY(0%);
+  opacity: 1;
+}
+html.anim .kt-ready .kt-line:nth-child(2) .kt-inner { transition-delay: 0.09s; }
+html.anim .kt-ready .kt-line:nth-child(3) .kt-inner { transition-delay: 0.18s; }
+
+html.anim .kt-badge-init {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.94);
+  transition: transform 0.62s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+}
+html.anim .kt-badge-init.kt-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 2. CAROUSEL 3D STRIP */
+.strip3d-wrap {
+  position: relative;
+  user-select: none;
+  outline: none;
+}
+.strip3d-stage {
+  position: relative;
+  height: 410px;
+  width: 100%;
+  perspective: 1120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.strip3d-stage:active { cursor: grabbing; }
+.strip3d-card {
+  position: absolute;
+  width: 304px;
+  height: 368px;
+  border-radius: var(--radius-panel);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(189, 180, 168, 0.18);
+  background: var(--glass-bg), rgba(20, 38, 30, 0.56);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  transition: transform 0.56s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.42s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.strip3d-card.is-active {
+  border-color: rgba(201, 166, 107, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(230, 224, 214, 0.28),
+    0 28px 70px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(155, 120, 68, 0.22);
+}
+.strip3d-card:not(.is-active) { cursor: pointer; }
+.strip3d-visual {
+  position: relative;
+  height: 152px;
+  border-radius: 16px;
+  border: 1px solid rgba(189, 180, 168, 0.14);
+  background: radial-gradient(circle at 75% 20%, rgba(155, 120, 68, 0.18), transparent 62%), rgba(20, 21, 20, 0.62);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.strip3d-visual svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.strip3d-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(201, 166, 107, 0.36);
+  background: rgba(20, 21, 20, 0.72);
+  color: var(--gold-hi);
+}
+.strip3d-num {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  color: var(--ink-dim);
+}
+.strip3d-body h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.strip3d-body p {
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--ink-soft);
+}
+.strip3d-cta {
+  appearance: none;
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(201, 166, 107, 0.42);
+  background: rgba(155, 120, 68, 0.14);
+  color: var(--gold-hi);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+.strip3d-card.is-active .strip3d-cta:hover {
+  background: linear-gradient(180deg, #D9BE8C 0%, var(--gold-hi) 100%);
+  color: #141514;
+  border-color: rgba(230, 224, 214, 0.7);
+}
+.strip3d-controls {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.strip3d-nav {
+  appearance: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(189, 180, 168, 0.28);
+  background: rgba(20, 38, 30, 0.55);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, opacity 0.2s;
+}
+.strip3d-nav:hover:not(:disabled) {
+  border-color: var(--gold-hi);
+  background: rgba(155, 120, 68, 0.2);
+}
+.strip3d-nav:disabled { opacity: 0.3; cursor: default; }
+.strip3d-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.strip3d-dot {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  height: 6px;
+  width: 6px;
+  border-radius: 99px;
+  background: rgba(189, 180, 168, 0.3);
+  cursor: pointer;
+  transition: width 0.28s var(--ease), background 0.28s var(--ease);
+}
+.strip3d-dot.on {
+  width: 26px;
+  background: var(--gold-hi);
+}
+@media (max-width: 860px) {
+  .strip3d-stage { height: 376px; }
+  .strip3d-card { width: 268px; height: 344px; padding: 18px; }
+  .strip3d-visual { height: 132px; }
+}
+
+/* 3. EDITORIAL FOOTER (monumentalMask) */
+.footer-monument {
+  padding: 28px 0 18px;
+  overflow: hidden;
+  user-select: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+.footer-wordmark {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(3.9rem, 17vw, 14.5rem);
+  line-height: 0.84;
+  letter-spacing: -0.055em;
+  background-image:
+    repeating-linear-gradient(125deg, rgba(230, 224, 214, 0.12) 0px, rgba(230, 224, 214, 0.12) 1px, transparent 1px, transparent 10px),
+    linear-gradient(160deg, #E6E0D6 0%, #C9A66B 34%, #9B7844 58%, #3A6B58 84%, #14261E 100%);
+  background-size: 130% 210%;
+  background-position: 50% 42%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(201, 166, 107, 0.22);
+  will-change: background-position;
+}
+.footer-wordmark-sub {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(189, 180, 168, 0.56);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
   .progress, .dock, .cursor-dot, .cursor-ring { display: none !important; }
-  [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  [data-reveal], .kt-inner, .kt-badge-init { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }
 </style>
 </head>
@@ -1508,8 +1753,11 @@ dialog::backdrop {
     <div class="hero-readability" aria-hidden="true"></div>
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="mono-eyebrow">Disponible para proyectos · 2026</div>
-        <h1>Soluciones digitales<br><em>que traen clientes.</em></h1>
+        <div class="mono-eyebrow" data-kt-badge>Disponible para proyectos · 2026</div>
+        <h1 data-kt-hero>
+          <span class="kt-line"><span class="kt-inner">Soluciones digitales</span></span>
+          <span class="kt-line"><span class="kt-inner"><em>que traen clientes.</em></span></span>
+        </h1>
         <p class="lead">Marca, web de alta conversión, e-commerce, CRM y automatización en un solo sistema integrado — construido a medida para escalar tu negocio sin fricción.</p>
         <div class="hero-cta">
           <a href="#contacto" class="btn primary" data-magnetic>
@@ -1677,12 +1925,34 @@ dialog::backdrop {
     </div>
   </section>
 
+  <!-- VITRINA INTERACTIVA 3D (Carousel3DStrip) -->
+  <section class="sec" id="vitrina">
+    <div class="container">
+      <div class="sec-head" data-reveal="slide">
+        <div>
+          <div class="kicker">02 · Soluciones en foco</div>
+          <h2 class="sec-h">Explora cada sistema <em>y cotiza en un toque.</em></h2>
+        </div>
+        <p class="sec-p">Desliza horizontalmente o toca cualquier tarjeta para ver el entregable y preseleccionarlo en tu solicitud.</p>
+      </div>
+
+      <div class="strip3d-wrap" id="carousel3dWrap" role="region" aria-roledescription="carousel" aria-label="Soluciones interactivas en 3D" tabindex="0">
+        <div class="strip3d-stage" id="carousel3dStage"></div>
+        <div class="strip3d-controls">
+          <button type="button" class="strip3d-nav" id="strip3dPrev" aria-label="Solución anterior">←</button>
+          <div class="strip3d-dots" id="strip3dDots" role="tablist" aria-label="Posición de la vitrina"></div>
+          <button type="button" class="strip3d-nav" id="strip3dNext" aria-label="Siguiente solución">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- PROCESO -->
   <section class="sec" id="proceso">
     <div class="container">
       <div class="sec-head" data-reveal="slide">
         <div>
-          <div class="kicker">02 · Metodología</div>
+          <div class="kicker">03 · Metodología</div>
           <h2 class="sec-h">Tres pasos claros, <em>sin rodeos ni demoras.</em></h2>
         </div>
         <p class="sec-p">Un proceso estructurado para pasar de la idea a un sistema digital operativo en tiempo récord.</p>
@@ -1713,7 +1983,7 @@ dialog::backdrop {
     <div class="container">
       <div class="faq-split">
         <div class="faq-aside" data-reveal="slide">
-          <div class="kicker">03 · Dudas frecuentes</div>
+          <div class="kicker">04 · Dudas frecuentes</div>
           <h2 class="sec-h">Respuestas directas <em>antes de empezar.</em></h2>
           <p>Claridad total sobre tiempos, integraciones y cómo recibes tu propuesta antes de comprometer presupuesto.</p>
         </div>
@@ -1741,7 +2011,7 @@ dialog::backdrop {
     <div class="container">
       <div class="contact-box tick-frame" data-reveal="clip">
         <div>
-          <div class="kicker">04 · Siguiente paso</div>
+          <div class="kicker">05 · Siguiente paso</div>
           <h2>
             Impulsa
             <span class="rotate-wrap" data-rotate='["tu marca","tus ventas","tu CRM","tu tiempo"]'>
@@ -1785,7 +2055,7 @@ dialog::backdrop {
   </section>
 
   <!-- FOOTER -->
-  <footer class="site-footer">
+  <footer class="site-footer" id="siteFooter">
     <div class="footer-inner">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -1801,6 +2071,7 @@ dialog::backdrop {
           <ul>
             <li><a href="#inicio">Inicio</a></li>
             <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#vitrina">Soluciones 3D</a></li>
             <li><a href="#proceso">Proceso</a></li>
             <li><a href="#faq">Preguntas frecuentes</a></li>
           </ul>
@@ -1815,6 +2086,13 @@ dialog::backdrop {
           </ul>
         </div>
       </div>
+
+      <!-- EDITORIAL FOOTER MONUMENTAL MASK -->
+      <div class="footer-monument" aria-hidden="true">
+        <span class="footer-wordmark" id="footerWordmark">ROBERT</span>
+        <span class="footer-wordmark-sub">DESIGN STUDIO · ARQUITECTURA DIGITAL</span>
+      </div>
+
       <div class="footer-bottom">
         <span>© 2026 Robert Jiménez. Todos los derechos reservados.</span>
         <a href="#inicio">Volver arriba ↑</a>
@@ -2379,10 +2657,268 @@ dialog::backdrop {
   }
 
   // =========================================================================
+  // 2B. MODERN MOTION COMBO: KineticText · Carousel3DStrip · Monumental Mask
+  // =========================================================================
+  function initKineticText() {
+    if (reduced) return;
+
+    // Hero eyebrow offsetBadge + Hero H1 lineStagger
+    const heroBadge = document.querySelector('[data-kt-badge]');
+    const heroH1 = document.querySelector('[data-kt-hero]');
+    if (heroBadge) heroBadge.classList.add('kt-badge-init');
+    if (heroH1) heroH1.classList.add('kt-ready');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (heroBadge) heroBadge.classList.add('kt-in');
+        if (heroH1) heroH1.classList.add('kt-in');
+      });
+    });
+
+    // Wrap section .sec-h headings cleanly for masked lineStagger on scroll + offsetBadge on .kicker
+    const headings = document.querySelectorAll('.sec-h');
+    headings.forEach(h => {
+      if (h.dataset.ktWrapped) return;
+      h.dataset.ktWrapped = '1';
+      h.innerHTML = `<span class="kt-line"><span class="kt-inner">${h.innerHTML}</span></span>`;
+      h.classList.add('kt-ready');
+    });
+    const kickers = document.querySelectorAll('.kicker');
+    kickers.forEach(k => k.classList.add('kt-badge-init'));
+
+    const targets = [...headings, ...kickers];
+    const revealVisibleKinetic = () => {
+      const limit = window.innerHeight * 0.96;
+      targets.forEach(el => {
+        if (el.classList.contains('kt-in')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < limit && rect.bottom > 0) {
+          el.classList.add('kt-in');
+          io.unobserve(el);
+        }
+      });
+    };
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('kt-in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    targets.forEach(el => io.observe(el));
+    window.addEventListener('scroll', revealVisibleKinetic, { passive: true });
+    requestAnimationFrame(revealVisibleKinetic);
+  }
+
+  function initCarousel3D() {
+    const wrap = document.getElementById('carousel3dWrap');
+    const stage = document.getElementById('carousel3dStage');
+    const prevBtn = document.getElementById('strip3dPrev');
+    const nextBtn = document.getElementById('strip3dNext');
+    const dotsWrap = document.getElementById('strip3dDots');
+    if (!wrap || !stage || !prevBtn || !nextBtn || !dotsWrap) return;
+
+    const items = [
+      {
+        num: '01',
+        badge: '5–7 días',
+        title: 'Identidad Visual & Brandbook',
+        desc: 'Isotipo vectorizado, paleta oficial, tipografía y manual de marca listo para cualquier canal.',
+        serviceValue: 'Identidad de Marca',
+        svg: '<svg viewBox="0 0 320 160" fill="none"><circle cx="118" cy="80" r="46" stroke="#C9A66B" stroke-width="1.5"/><circle cx="202" cy="80" r="46" stroke="#7FAF98" stroke-width="1.5"/><circle cx="160" cy="80" r="22" stroke="#E6E0D6" stroke-width="1" stroke-dasharray="4 4"/><line x1="36" y1="80" x2="284" y2="80" stroke="#BDB4A8" stroke-opacity="0.25"/></svg>'
+      },
+      {
+        num: '02',
+        badge: '5–10 días',
+        title: 'Landing de Alta Conversión',
+        desc: 'Diseño editorial rápido, responsive en móvil y conectado directo a tu embudo de WhatsApp.',
+        serviceValue: 'Landing Page / Sitio Web',
+        svg: '<svg viewBox="0 0 320 160" fill="none"><rect x="44" y="24" width="232" height="112" rx="14" stroke="#C9A66B" stroke-width="1.3"/><line x1="44" y1="50" x2="276" y2="50" stroke="#BDB4A8" stroke-opacity="0.28"/><rect x="66" y="68" width="110" height="12" rx="6" fill="#E6E0D6" fill-opacity="0.8"/><rect x="66" y="88" width="84" height="8" rx="4" fill="#BDB4A8" fill-opacity="0.45"/><rect x="66" y="106" width="76" height="18" rx="9" fill="#C9A66B"/><rect x="196" y="66" width="60" height="58" rx="10" stroke="#7FAF98" stroke-width="1.2"/></svg>'
+      },
+      {
+        num: '03',
+        badge: 'Checkout',
+        title: 'E-commerce + Pasarelas',
+        desc: 'Catálogo limpio, pagos integrados y alertas de pedido automatizadas para vender 24/7.',
+        serviceValue: 'Tienda Online (E-commerce)',
+        svg: '<svg viewBox="0 0 320 160" fill="none"><rect x="52" y="30" width="98" height="100" rx="12" stroke="#BDB4A8" stroke-opacity="0.45"/><rect x="170" y="30" width="98" height="100" rx="12" stroke="#C9A66B" stroke-width="1.4"/><circle cx="219" cy="68" r="18" stroke="#7FAF98" stroke-width="1.4"/><path d="M211 68l5 5 11-11" stroke="#E6E0D6" stroke-width="1.8" stroke-linecap="round"/><rect x="188" y="102" width="62" height="12" rx="6" fill="#C9A66B" fill-opacity="0.85"/></svg>'
+      },
+      {
+        num: '04',
+        badge: '< 45 seg',
+        title: 'CRM + WhatsApp + IA (n8n)',
+        desc: 'Captura, calificación y seguimiento automático de leads en menos de un minuto sin CRM caro.',
+        serviceValue: 'CRM y Automatización de Leads',
+        svg: '<svg viewBox="0 0 320 160" fill="none"><rect x="30" y="60" width="64" height="40" rx="10" stroke="#BDB4A8" stroke-opacity="0.5"/><rect x="128" y="54" width="64" height="52" rx="12" stroke="#C9A66B" stroke-width="1.6" fill="#14261E"/><rect x="226" y="60" width="64" height="40" rx="10" stroke="#7FAF98" stroke-width="1.4"/><line x1="94" y1="80" x2="128" y2="80" stroke="#C9A66B" stroke-width="1.5"/><line x1="192" y1="80" x2="226" y2="80" stroke="#C9A66B" stroke-width="1.5"/><circle cx="111" cy="80" r="3.5" fill="#E6E0D6"/><circle cx="209" cy="80" r="3.5" fill="#E6E0D6"/></svg>'
+      },
+      {
+        num: '05',
+        badge: 'Pine Script',
+        title: 'Análisis Cuantitativo Forex',
+        desc: 'Mapeo institucional de liquidez, indicadores a medida y control de riesgo estructurado.',
+        serviceValue: 'Análisis Forex / Pine Script',
+        svg: '<svg viewBox="0 0 320 160" fill="none"><polyline points="32,118 82,92 126,104 176,56 220,70 286,34" stroke="#C9A66B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="32,126 112,110 184,96 286,62" stroke="#7FAF98" stroke-width="1.2" stroke-dasharray="4 5"/><circle cx="176" cy="56" r="5" fill="#E6E0D6"/><circle cx="286" cy="34" r="5" fill="#C9A66B"/></svg>'
+      }
+    ];
+
+    let activeIdx = 1; // Starts centered on Landing de Alta Conversión
+    let hoveredIdx = -1;
+    let dragX0 = null;
+    let wheelLock = 0;
+
+    const cards = items.map((item, idx) => {
+      const el = document.createElement('article');
+      el.className = 'strip3d-card';
+      el.innerHTML = `
+        <div class="strip3d-visual">
+          <span class="strip3d-num">${item.num}</span>
+          <span class="strip3d-badge">${item.badge}</span>
+          ${item.svg}
+        </div>
+        <div class="strip3d-body">
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+        </div>
+        <button type="button" class="strip3d-cta">Cotizar solución →</button>
+      `;
+
+      el.addEventListener('click', e => {
+        if (e.target.closest('.strip3d-cta')) return;
+        if (idx !== activeIdx) {
+          activeIdx = idx;
+          render();
+        }
+      });
+      el.addEventListener('pointerenter', () => {
+        if (matchMedia('(hover: hover)').matches) {
+          hoveredIdx = idx;
+          render();
+        }
+      });
+      el.addEventListener('pointerleave', () => {
+        if (hoveredIdx === idx) {
+          hoveredIdx = -1;
+          render();
+        }
+      });
+
+      const cta = el.querySelector('.strip3d-cta');
+      cta.addEventListener('click', () => {
+        const sel = document.querySelector('#leadForm select[name="servicio"]');
+        if (sel) {
+          sel.value = item.serviceValue;
+          sel.dispatchEvent(new Event('change'));
+        }
+        const contact = document.getElementById('contacto');
+        if (contact) contact.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+        const nameInput = document.querySelector('#leadForm input[name="nombre"]');
+        if (nameInput) setTimeout(() => nameInput.focus({ preventScroll: true }), 420);
+      });
+
+      stage.appendChild(el);
+      return el;
+    });
+
+    const dots = items.map((item, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'strip3d-dot';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-label', `Ver ${item.title}`);
+      b.addEventListener('click', () => { activeIdx = idx; render(); });
+      dotsWrap.appendChild(b);
+      return b;
+    });
+
+    function render() {
+      const mobile = window.innerWidth < 860;
+      const spacing = mobile ? 236 : 312;
+      const angle = mobile ? 10 : 21;
+
+      cards.forEach((card, idx) => {
+        const off = idx - activeIdx;
+        const abs = Math.abs(off);
+        const isActive = off === 0;
+        const isHov = hoveredIdx === idx;
+
+        const x = off * spacing;
+        const ry = reduced ? 0 : Math.max(-50, Math.min(50, off * -angle));
+        const z = reduced ? 0 : (isActive ? 36 : -abs * 84) + (isHov ? 20 : 0);
+        const y = reduced ? 0 : abs * abs * 7 - (isHov ? 5 : 0);
+        const sc = (isActive ? 1.03 : Math.max(0.76, 1 - abs * 0.10)) + (isHov && !reduced ? 0.025 : 0);
+        const op = abs > 2 ? 0 : Math.min(1, (isActive ? 1 : Math.max(0.30, 1 - abs * 0.28)) + (isHov ? 0.14 : 0));
+
+        card.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${ry}deg) scale(${sc.toFixed(3)})`;
+        card.style.opacity = op.toFixed(3);
+        card.style.zIndex = String(20 - abs + (isHov ? 2 : 0));
+        card.style.pointerEvents = abs > 2 ? 'none' : 'auto';
+        card.classList.toggle('is-active', isActive);
+        card.setAttribute('aria-current', isActive ? 'true' : 'false');
+      });
+
+      dots.forEach((d, i) => {
+        const on = i === activeIdx;
+        d.classList.toggle('on', on);
+        d.setAttribute('aria-selected', String(on));
+      });
+      prevBtn.disabled = activeIdx === 0;
+      nextBtn.disabled = activeIdx === items.length - 1;
+    }
+
+    prevBtn.addEventListener('click', () => { if (activeIdx > 0) { activeIdx--; render(); } });
+    nextBtn.addEventListener('click', () => { if (activeIdx < items.length - 1) { activeIdx++; render(); } });
+
+    wrap.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' && activeIdx < items.length - 1) { e.preventDefault(); activeIdx++; render(); }
+      else if (e.key === 'ArrowLeft' && activeIdx > 0) { e.preventDefault(); activeIdx--; render(); }
+    });
+
+    stage.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      dragX0 = e.clientX;
+    });
+    window.addEventListener('pointerup', e => {
+      if (dragX0 === null) return;
+      const dx = e.clientX - dragX0;
+      dragX0 = null;
+      if (dx < -38 && activeIdx < items.length - 1) { activeIdx++; render(); }
+      else if (dx > 38 && activeIdx > 0) { activeIdx--; render(); }
+    });
+    stage.addEventListener('wheel', e => {
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (Math.abs(delta) < 12) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now - wheelLock < 240) return;
+      wheelLock = now;
+      if (delta > 0 && activeIdx < items.length - 1) { activeIdx++; render(); }
+      else if (delta < 0 && activeIdx > 0) { activeIdx--; render(); }
+    }, { passive: false });
+
+    window.addEventListener('resize', render, { passive: true });
+    render();
+  }
+
+  function updateMonumentalFooter() {
+    if (reduced) return;
+    const footer = document.getElementById('siteFooter');
+    const wordmark = document.getElementById('footerWordmark');
+    if (!footer || !wordmark) return;
+    const r = footer.getBoundingClientRect();
+    const vh = window.innerHeight || 1;
+    const p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height * 0.45)));
+    wordmark.style.backgroundPosition = `50% ${(12 + p * 74).toFixed(1)}%`;
+  }
+
+  // =========================================================================
   // 3. UI INTERACTIONS, SCROLL CHOREOGRAPHY, 3D CARD TILT, MAGNETIC CTAS
   // =========================================================================
   initAuroraWebGL();
   initPillarTabs();
+  initKineticText();
+  initCarousel3D();
 
   // Aurora intensity mode cycle button
   const auroraModeBtn = document.getElementById('auroraModeBtn');
@@ -2410,6 +2946,7 @@ dialog::backdrop {
     if (navbar) navbar.classList.toggle('scrolled', sy > 28);
     if (dock) dock.classList.toggle('on', sy > 420 && pct < 0.88);
     if (state.redrawAurora) state.redrawAurora();
+    updateMonumentalFooter();
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -2556,8 +3093,20 @@ dialog::backdrop {
       }
     });
 
-    window.addEventListener('load', onScroll, { once: true });
-    requestAnimationFrame(onScroll);
+    const revealVisible = () => {
+      const limit = window.innerHeight * 0.96;
+      document.querySelectorAll('[data-reveal].reveal-pending').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < limit && r.bottom > 0) {
+          revealEl(el);
+          io.unobserve(el);
+        }
+      });
+    };
+    window.addEventListener('scroll', revealVisible, { passive: true });
+
+    window.addEventListener('load', () => { onScroll(); revealVisible(); }, { once: true });
+    requestAnimationFrame(() => { onScroll(); revealVisible(); });
 
     // =========================================================================
     // 4. INTERNATIONAL AIRPORT SPLIT-FLAP (SOLARI BOARD) ON SCROLL DOWN
@@ -2688,10 +3237,8 @@ dialog::backdrop {
     };
 
     const flapTargets = [
-      ['.kicker', true],
       ['.card-index', true],
       ['.pipe-node', true],
-      ['.sec-h', false],
       ['.card h3', false],
       ['.ledger-step h3', false]
     ];
